@@ -125,6 +125,7 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
               slideGap="xl"
               onSlideChange={onSlideChange}
               classNames={{
+                root: styles.carouselRoot,
                 control: styles.carouselControl,
                 controls: styles.carouselControls,
               }}

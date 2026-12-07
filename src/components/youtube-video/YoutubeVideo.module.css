@@ -1,8 +1,11 @@
 .container {
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 0.625rem;
 
   &[data-vertical='true'] {
     .innerContainer {
@@ -27,10 +30,6 @@
   aspect-ratio: 16 / 9;
   max-width: 100%;
   height: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--mag-rule-strong);
-
-  background-color: var(--mag-paper-elevated);
 }
 
 .contentBox {
@@ -43,8 +42,12 @@
 
   aspect-ratio: 16 / 9;
   width: 100%;
+  max-height: 100%;
 
   background-color: #141413;
+  box-shadow:
+    0 0 0 0.5rem var(--mag-paper-elevated),
+    0 0 0 calc(0.5rem + 1px) var(--mag-rule-strong);
 
   iframe {
     position: absolute;

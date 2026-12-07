@@ -61,10 +61,16 @@
 .carouselWrapper {
   position: relative;
   overflow: hidden;
+  height: 100%;
   min-height: 0;
 }
 
+.carouselRoot {
+  height: 100%;
+}
+
 .carouselControls {
+  top: 58%;
   padding-inline: 0.25rem;
 }
 
