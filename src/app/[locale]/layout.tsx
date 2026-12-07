@@ -11,6 +11,7 @@ import {FC, PropsWithChildren} from 'react';
 import {Footer} from '@/components/footer/Footer';
 import {siteBlocks} from '@/data';
 import i18nConfig from '@/i18n.config';
+import {editorialSans, editorialSerif} from '@/styles/fonts';
 import '@/styles/global.css';
 import {theme} from '@/styles/theme';
 
@@ -32,9 +33,9 @@ const RootLayout: FC<RootLayoutProps> = async ({children, params}) => {
   const sections = siteBlocks.map(({path, nameKey}) => ({path, nameKey}));
 
   return (
-    <html lang={locale} {...mantineHtmlProps}>
+    <html lang={locale} className={`${editorialSerif.variable} ${editorialSans.variable}`} {...mantineHtmlProps}>
       <head>
-        <ColorSchemeScript defaultColorScheme="auto" />
+        <ColorSchemeScript forceColorScheme="light" />
         <Script src="https://www.youtube.com/iframe_api" strategy="lazyOnload" />
         <meta name="google-site-verification" content="8db7pIcROurhXgCLuJ0wr-0VtsrQS4OIH7o5X619CFg" />
         <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-KG4F22KL" strategy="afterInteractive" />
@@ -48,7 +49,7 @@ const RootLayout: FC<RootLayoutProps> = async ({children, params}) => {
       </head>
       <body>
         <I18nProvider language={locale} resources={resources}>
-          <MantineProvider theme={theme} defaultColorScheme="auto">
+          <MantineProvider theme={theme} forceColorScheme="light">
             {children}
             <Footer sections={sections} />
           </MantineProvider>

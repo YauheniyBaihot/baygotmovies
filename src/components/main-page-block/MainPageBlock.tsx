@@ -3,7 +3,7 @@
 import {Button, Title} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {useT as useTranslation} from 'next-i18next/client';
-import {FC, useMemo, useState} from 'react';
+import {FC, useMemo} from 'react';
 
 import {VideoBlock} from '@/components/video-block/VideoBlock';
 import {VideosPlayer} from '@/components/videos-player/VideosPlayer';
@@ -13,17 +13,20 @@ import styles from './MainPageBlock.module.css';
 
 type VideosBlockProps = {
   block: SiteBlock;
+  chapterIndex?: number;
 };
 
 const MAX_MOMENTS_FOR_BLOCK = 8;
 
 const BLOCK_CONFIG = [[1], [2], [3], [1, 2, 1], [2, 2, 1], [2, 3, 1], [2, 3, 2], [2, 3, 3]];
 
-export const MainPageBlock: FC<VideosBlockProps> = ({block}) => {
+export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) => {
   const {path, titleKey, subTitleKey, nameKey, works, moments, watchButtonKey, alwaysExpanded} = block;
   const [playerOpened, {toggle: togglePlayer}] = useDisclosure(false);
-  const {t} = useTranslation('data');
-  const [buttonPosition, setButtonPosition] = useState<'left' | 'right'>('left');
+  const {t} = useTranslation(['data', 'common']);
+
+  const chapterNumber = String(chapterIndex + 1).padStart(2, '0');
+  const filmsCountLabel = `${String(works.length).padStart(2, '0')} ${works.length === 1 ? 'FILM' : 'FILMS'}`;
 
   const momentsMemo = useMemo(() => {
     let acc = 0;
@@ -32,49 +35,81 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block}) => {
     if (data.length === 0) return null;
 
     return BLOCK_CONFIG[data.length - 1].map(val => {
+      const startIndex = acc;
       const portion = data.slice(acc, acc + val);
-      // eslint-disable-next-line react-hooks/immutability
       acc += val;
-      return portion;
+      return {portion, startIndex};
     });
   }, [moments]);
 
   const blocks = useMemo(() => {
     if (momentsMemo === null) return null;
 
-    return momentsMemo.map((w, index) => {
+    return momentsMemo.map(({portion, startIndex}, index) => {
       const isTitleBlock = (momentsMemo.length === 1 || index === 1) && subTitleKey && titleKey;
-      if (index === momentsMemo.length - 1) {
-        let buttonPosition: 'right' | 'left' = 'right';
 
-        if (w.length === 2) {
-          buttonPosition = isTitleBlock ? 'right' : 'left';
-        }
-
-        if (w.length === 3) {
-          buttonPosition = 'left';
-        }
-
-        setButtonPosition(buttonPosition);
-      }
-
-      return isTitleBlock ? <VideoBlock className={styles.videoBlock} key={index} moments={w} titleKey={titleKey} subTitleKey={subTitleKey} /> : <VideoBlock className={styles.videoBlock} key={index} moments={w} />;
+      return isTitleBlock ? (
+        <VideoBlock
+          className={styles.videoBlock}
+          key={index}
+          moments={portion}
+          figureOffset={startIndex}
+          titleKey={titleKey}
+          subTitleKey={subTitleKey}
+        />
+      ) : (
+        <VideoBlock className={styles.videoBlock} key={index} moments={portion} figureOffset={startIndex} />
+      );
     });
   }, [subTitleKey, titleKey, momentsMemo]);
 
   return (
-    <>
-      <div className={styles.container} id={path}>
-        <Title className={styles.heading}>{t(nameKey)}</Title>
-        {blocks}
+    <section className={styles.section} id={path}>
+      <div className={styles.container}>
+        <header className={styles.chapterHeader}>
+          <div className={styles.chapterIndexGroup}>
+            <span className={styles.chapterNumeral}>{chapterNumber}</span>
+            <div className={styles.chapterMetaStack}>
+              <span className={styles.chapterEyebrow}>CHAPTER {chapterNumber}</span>
+              <span className={styles.chapterSubLabel}>{moments.length > 0 ? 'CURATED MOMENTS' : 'FEATURE ARCHIVE'}</span>
+            </div>
+          </div>
+
+          <Title order={2} className={styles.heading}>
+            {t(nameKey)}
+          </Title>
+
+          <div className={styles.chapterActions}>
+            <span className={styles.filmsCount}>{filmsCountLabel}</span>
+            {!alwaysExpanded && (
+              <Button className={styles.headerWatchButton} variant="main-inversed" onClick={togglePlayer}>
+                {playerOpened ? t('common:hideVideos') : t(watchButtonKey)}
+              </Button>
+            )}
+          </div>
+        </header>
+
+        {blocks && <div className={styles.spreads}>{blocks}</div>}
 
         {!alwaysExpanded && (
-          <Button className={styles.moreVideosButton} data-position={buttonPosition} onClick={togglePlayer}>
-            {t(watchButtonKey)}
-          </Button>
+          <div className={styles.screeningCtaRow}>
+            <span className={styles.ctaRule} aria-hidden="true" />
+            <Button className={styles.moreVideosButton} variant="main" onClick={togglePlayer}>
+              {playerOpened ? t('common:hideVideos') : t(watchButtonKey)}
+            </Button>
+            <span className={styles.ctaRule} aria-hidden="true" />
+          </div>
         )}
       </div>
-      <VideosPlayer blockNameKey={nameKey} onClose={togglePlayer} opened={alwaysExpanded || playerOpened} videos={works} hideCloseButton={alwaysExpanded} />
-    </>
+
+      <VideosPlayer
+        blockNameKey={nameKey}
+        chapterNumber={chapterNumber}
+        onClose={togglePlayer}
+        opened={alwaysExpanded || playerOpened}
+        videos={works}
+        hideCloseButton={alwaysExpanded}
+      />
+    </section>
   );
 };

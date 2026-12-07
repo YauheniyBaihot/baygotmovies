@@ -15,7 +15,7 @@ type VideosPlayerSlideProps = {
   nameKey: ParseKeys<'data'>;
   date?: ShortDate;
   dateTitle?: ParseKeys<'data'>;
-  titleKey: ParseKeys<'data'>;
+  titleKey?: ParseKeys<'data'>;
   blockNameKey: ParseKeys<'data'>;
   slideIndex: number;
   totalSlides: number;
@@ -26,7 +26,10 @@ export type VideosPlayerSlidePropsRef = {
   destroy: () => void;
 };
 
-const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlidePropsRef, VideosPlayerSlideProps> = ({nameKey, titleKey, date, dateTitle, youtubeIds, blockNameKey, slideIndex, totalSlides}, ref) => {
+const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlidePropsRef, VideosPlayerSlideProps> = (
+  {nameKey, titleKey, date, dateTitle, youtubeIds, blockNameKey, slideIndex, totalSlides},
+  ref
+) => {
   const {t} = useTranslation(['data', 'common']);
   const mapRef = useRef<Map<string, YoutubeVideoRef> | null>(null);
 
@@ -73,7 +76,7 @@ const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlideProps
   return (
     <CarouselSlide key={nameKey} className={styles.container}>
       <div className={styles.titleContainer}>
-        <Text c="main-grey" truncate className={styles.titleDate}>
+        <Text truncate className={styles.titleDate}>
           {date &&
             t('common:intlDate', {
               date: new Date(date.year, date.month),
@@ -83,23 +86,26 @@ const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlideProps
             })}
           {dateTitle && t(dateTitle)}
         </Text>
+
         <div className={styles.titleMain}>
-          <Title lineClamp={1}>
-            <q>{t(nameKey)}</q>
+          <Title order={3} lineClamp={1} className={styles.filmTitle}>
+            {t(nameKey)}
           </Title>
-          {titleKey && <Text lineClamp={3}>{t(titleKey)}</Text>}
+          {titleKey && (
+            <Text lineClamp={2} className={styles.filmSynopsis}>
+              {t(titleKey)}
+            </Text>
+          )}
         </div>
+
         <div className={styles.titleSub}>
-          <Title order={4} lineClamp={1}>
-            {t(blockNameKey)}
-          </Title>
-          <Text truncate>
-            <b>{slideIndex + 1}</b>
-            &nbsp; | &nbsp;
-            {totalSlides}
-          </Text>
+          <span className={styles.sectionLabel}>{t(blockNameKey)}</span>
+          <span className={styles.folioCount}>
+            <strong>{String(slideIndex + 1).padStart(2, '0')}</strong> / {String(totalSlides).padStart(2, '0')}
+          </span>
         </div>
       </div>
+
       <div className={styles.box}>
         <div className={styles.videosContainer}>{youtubeVideos}</div>
       </div>

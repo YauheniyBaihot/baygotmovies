@@ -1,11 +1,47 @@
 .block {
   overflow: hidden;
   display: flex;
-  padding: var(--mantine-spacing-md);
+  padding: 0.75rem 0.125rem 0.25rem;
 }
 
 .innerBlock {
   display: flex;
   flex-direction: column;
+  gap: 0.3rem;
+
+  width: 100%;
   max-width: 100%;
+}
+
+.topRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.figureIndex {
+  flex-shrink: 0;
+
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.date {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-size: clamp(1.1875rem, 1.45vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--mag-ink);
 }

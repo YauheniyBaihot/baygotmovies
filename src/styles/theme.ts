@@ -1,31 +1,24 @@
 'use client';
 
-// action font
 import {ActionIcon, Button, colorsTuple, createTheme, darken, defaultVariantColorsResolver, lighten, rgba, virtualColor} from '@mantine/core';
-import {Poppins} from 'next/font/google';
-import localFont from 'next/font/local';
 
-const mainFont = Poppins({
-  subsets: ['latin'],
-  weight: ['400'],
-});
-// main font
-const headingsFont = localFont({src: '../../public/lavish/Lavish.otf'});
+import {editorialSans, editorialSerif} from './fonts';
 
-const siteWhite = '#f6f3f3';
-const siteBlack = '#0e0d0d';
+const archivalPaper = '#F7F4EE';
+const editorialInk = '#141413';
+const oxbloodAccent = '#6B2D2C';
 
 export const theme = createTheme({
-  // /** Put your mantine theme override here */
   colors: {
-    'main-color': ['#0d0c0c', '#242323', '#3a3939', '#525050', '#6b6969', '#858383', '#a09e9e', '#bcb9b9', '#d9d6d6', '#f6f3f3'],
-    'main-white': colorsTuple(siteWhite),
-    'main-black': colorsTuple(siteBlack),
-    'transparent-white': colorsTuple(rgba(siteWhite, 0.6)),
-    'main-grey': colorsTuple('#7f7f7f'),
-    'main-border': colorsTuple('#dadada'),
-    'main-white-hover': colorsTuple(darken(siteWhite, 0.1)),
-    'main-black-hover': colorsTuple(lighten(siteBlack, 0.1)),
+    'main-color': ['#141413', '#272624', '#3C3A36', '#54504A', '#6D6860', '#878076', '#A39C90', '#BFB8AC', '#D8D0C4', '#F7F4EE'],
+    'main-white': colorsTuple(archivalPaper),
+    'main-black': colorsTuple(editorialInk),
+    'transparent-white': colorsTuple(rgba('#FAF8F4', 0.85)),
+    'main-grey': colorsTuple('#736C62'),
+    'main-border': colorsTuple('#D8D0C4'),
+    'main-accent': colorsTuple(oxbloodAccent),
+    'main-white-hover': colorsTuple(darken(archivalPaper, 0.06)),
+    'main-black-hover': colorsTuple(lighten(editorialInk, 0.14)),
     'main-button': virtualColor({
       name: 'main-button',
       dark: 'main-black',
@@ -47,13 +40,13 @@ export const theme = createTheme({
       dark: 'main-white-hover',
     }),
   },
-  defaultRadius: 'xl',
-  black: siteBlack,
-  white: siteWhite,
+  defaultRadius: 0,
+  black: editorialInk,
+  white: archivalPaper,
   primaryColor: 'main-color',
-  fontFamily: mainFont.style.fontFamily,
+  fontFamily: editorialSans.style.fontFamily,
   headings: {
-    fontFamily: headingsFont.style.fontFamily,
+    fontFamily: editorialSerif.style.fontFamily,
     fontWeight: '400',
   },
   components: {
@@ -65,7 +58,13 @@ export const theme = createTheme({
       styles: {
         root: {
           height: 'var(--app-button-height)',
-          fontWeight: 400,
+          fontWeight: 500,
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          fontSize: '0.75rem',
+          borderRadius: 0,
+          paddingInline: '1.5rem',
+          transition: 'background-color 200ms ease, color 200ms ease, border-color 200ms ease',
         },
       },
     }),
@@ -74,21 +73,21 @@ export const theme = createTheme({
   variantColorResolver: input => {
     if (input.variant === 'main') {
       return {
-        background: 'var(--mantine-color-main-button-inversed-0)',
-        hover: 'var(--mantine-color-main-button-inversed-hover-0)',
-        color: 'var(--mantine-color-main-button-0)',
-        border: 'none',
-        hoverColor: 'var(--mantine-color-main-button-0)',
+        background: editorialInk,
+        hover: oxbloodAccent,
+        color: archivalPaper,
+        border: `1px solid ${editorialInk}`,
+        hoverColor: archivalPaper,
       };
     }
 
     if (input.variant === 'main-inversed') {
       return {
-        background: 'var(--mantine-color-main-button-0)',
-        hover: 'var(--mantine-color-main-button-hover-0)',
-        color: 'var(--mantine-color-main-button-inversed-0)',
-        border: 'none',
-        hoverColor: 'var(--mantine-color-main-button-inversed-0)',
+        background: 'transparent',
+        hover: editorialInk,
+        color: editorialInk,
+        border: `1px solid ${editorialInk}`,
+        hoverColor: archivalPaper,
       };
     }
 

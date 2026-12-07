@@ -1,17 +1,123 @@
-.content {
-  overflow: hidden;
+.screeningBand {
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--mag-rule-strong);
+  border-bottom: 1px solid var(--mag-rule-strong);
+
+  background-color: var(--mag-paper-muted);
 }
 
-.container {
+.screeningInner {
   display: grid;
-  grid-template: 1fr auto/ auto;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
 
-  height: calc(var(--app-block-height) - (3 * var(--app-padding-y)));
-  min-height: var(--app-block-min-height);
-  max-height: var(--app-block-max-height);
-  padding-top: calc(3 * var(--app-padding-y));
+  max-width: var(--mag-max-width);
+  height: clamp(36rem, 84vh, 56rem);
+  margin: 0 auto;
+  padding-inline: var(--app-padding-x);
+
+  @media (max-width: $mantine-breakpoint-md) {
+    height: clamp(32rem, 80vh, 48rem);
+  }
+}
+
+.screeningMasthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--mag-rule-strong);
+}
+
+.screeningLabelGroup {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+}
+
+.screeningEyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.screeningDot {
+  color: var(--mag-rule-strong);
+}
+
+.screeningChapter,
+.screeningCounter {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.carouselWrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.carouselControls {
+  padding-inline: 0.25rem;
+}
+
+.carouselControl {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--mag-rule-strong);
+  border-radius: 0;
+
+  color: var(--mag-ink);
+
+  background-color: var(--mag-paper-elevated);
+  box-shadow: none;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+
+  &:hover {
+    border-color: var(--mag-ink);
+    color: var(--mag-paper);
+    background-color: var(--mag-ink);
+  }
 }
 
 .controlsContainer {
-  padding: var(--mantine-spacing-xl) var(--app-padding-x) 0;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mag-rule);
+}
+
+.navButtons {
+  align-items: center;
+}
+
+.navButton {
+  height: auto;
+  padding: 0.375rem 0.75rem;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mag-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+
+  &:hover {
+    color: var(--mag-accent);
+    background-color: transparent;
+  }
+}
+
+.navDivider {
+  font-size: 0.75rem;
+  color: var(--mag-rule-strong);
 }

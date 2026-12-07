@@ -1,6 +1,6 @@
 'use client';
 
-import {Group} from '@mantine/core';
+import {Box, Group} from '@mantine/core';
 import {FC} from 'react';
 
 import {ContactMeButton} from '@/components/contact-me-button/ContactMeButton';
@@ -9,12 +9,26 @@ import {SocialLinks} from '@/components/social-links/SocialLinks';
 
 export const Header: FC = () => {
   return (
-    <Group component="header" px="var(--app-padding-x)" wrap="nowrap" justify="space-between" pt="var(--app-padding-y)">
-      <SiteLogo color="bright"></SiteLogo>
-      <Group justify="end" wrap="nowrap">
-        <SocialLinks color="main-grey" />
-        <ContactMeButton />
+    <Box
+      component="header"
+      style={{
+        borderBottom: '1px solid var(--mag-rule-strong)',
+        backgroundColor: 'var(--mag-paper)',
+      }}
+    >
+      <Group
+        px="var(--app-padding-x)"
+        py="1.25rem"
+        wrap="nowrap"
+        justify="space-between"
+        style={{maxWidth: 'var(--mag-max-width)', margin: '0 auto'}}
+      >
+        <SiteLogo color="main-black" size="compact" />
+        <Group justify="end" wrap="nowrap" gap="md">
+          <SocialLinks color="main-black" />
+          <ContactMeButton variant="main-inversed" />
+        </Group>
       </Group>
-    </Group>
+    </Box>
   );
 };

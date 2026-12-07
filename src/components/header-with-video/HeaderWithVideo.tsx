@@ -3,9 +3,11 @@
 import {Title} from '@mantine/core';
 import {useElementSize, useIntersection, useMergedRef} from '@mantine/hooks';
 import {Trans, useT as useTranslation} from 'next-i18next/client';
-import {FC, useEffect, useMemo, useRef, useState} from 'react';
+import Link from 'next/link';
+import {FC, Fragment, useEffect, useMemo, useRef, useState} from 'react';
 
 import {ContactMeButton} from '@/components/contact-me-button/ContactMeButton';
+import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
 import {NavigationMenu} from '@/components/navigation-menu/NavigationMenu';
 import {SiteLogo} from '@/components/site-logo/SiteLogo';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
@@ -65,7 +67,8 @@ const calculatePosterSrc = (source: string, width: number, height: number, actua
 const mainVideoSource = 'main-video';
 
 export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation(['common', 'data']);
+  const prefix = i18n.language === 'lt' ? '/lt' : '';
   const videoRef = useRef<HTMLVideoElement>(null);
   const {ref: elementSizeRef, height, width} = useElementSize();
   // Load and play when at least 5% of the video is visible
@@ -98,21 +101,119 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
 
   return useMemo(() => {
     return (
-      <header ref={mergedRef} className={styles.header}>
-        <video ref={videoRef} className={styles.backgroundVideo} src={videoSrc} poster={posterSrc} playsInline muted preload="auto" loop autoPlay />
+      <header className={styles.header}>
+        <div className={styles.utilityBar}>
+          <div className={styles.utilityInner}>
+            <div className={styles.issueMeta}>
+              <span>ISSUE NO. 01</span>
+              <span className={styles.metaDot} aria-hidden="true">
+                ·
+              </span>
+              <span>BRIDAL CINEMA</span>
+              <span className={styles.metaDot} aria-hidden="true">
+                ·
+              </span>
+              <span>BY ALENA BAYGOT</span>
+            </div>
 
-        <SiteLogo color="main-white" className={styles.logo} />
+            <div className={styles.utilityRight}>
+              <SocialLinks className={styles.contacts} color="main-black" />
+              <span className={styles.utilityDivider} aria-hidden="true" />
+              <LanguageSwitcher className={styles.languageSwitcher} />
+              <span className={styles.utilityDivider} aria-hidden="true" />
+              <ContactMeButton className={styles.headerCta} variant="main-inversed" />
+              <NavigationMenu className={styles.mobileMenu} sections={sections} />
+            </div>
+          </div>
+        </div>
 
-        <SocialLinks className={styles.contacts} color="main-white" />
+        <div className={styles.mastheadBand}>
+          <div className={styles.mastheadInner}>
+            <span className={styles.mastheadWingLeft}>VILNIUS · EUROPE · WORLDWIDE</span>
+            <SiteLogo color="main-black" size="masthead" className={styles.logo} />
+            <span className={styles.mastheadWingRight}>CURATED WEDDING FILMS</span>
+          </div>
+        </div>
 
-        <ContactMeButton className={styles.contactMe} variant="main-inversed" />
+        <nav className={styles.editorialNav} aria-label="Primary">
+          <div className={styles.editorialNavInner}>
+            {sections.map(({path, nameKey}, idx) => (
+              <Fragment key={path}>
+                {idx > 0 && (
+                  <span className={styles.navSeparator} aria-hidden="true">
+                    /
+                  </span>
+                )}
+                <Link href={`${prefix}/#${path}`} className={styles.navLink}>
+                  <span className={styles.navIndex}>{String(idx + 1).padStart(2, '0')}</span>
+                  <span>{t(nameKey, {ns: 'data'})}</span>
+                </Link>
+              </Fragment>
+            ))}
+            <span className={styles.navSeparator} aria-hidden="true">
+              /
+            </span>
+            <Link href={`${prefix}/about`} className={styles.navLink}>
+              <span>{t('aboutMe')}</span>
+            </Link>
+          </div>
+        </nav>
 
-        <NavigationMenu className={styles.menu} sections={sections} />
+        <section className={styles.heroSpread}>
+          <div className={styles.heroCopy}>
+            <div className={styles.heroEyebrow}>
+              <span>FEATURE FILM</span>
+              <span className={styles.eyebrowRule} aria-hidden="true" />
+              <span>CURATED MOMENTS</span>
+            </div>
 
-        <Title className={styles.title} c="main-white">
-          <Trans t={t} i18nKey="header.title" components={{1: <br />}} />
-        </Title>
+            <Title order={1} className={styles.heroTitle}>
+              <Trans t={t} i18nKey="header.title" components={{1: <br />}} />
+            </Title>
+
+            <div className={styles.editorialRule} aria-hidden="true" />
+
+            <p className={styles.heroDeck}>
+              Intimate wedding cinema crafted with editorial poise — unscripted emotion, honest laughter, and timeless movement.
+            </p>
+
+            <div className={styles.heroActions}>
+              <ContactMeButton className={styles.heroCta} variant="main" />
+              <Link href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`} className={styles.exploreLink}>
+                <span>EXPLORE THE ISSUE</span>
+                <span aria-hidden="true">↓</span>
+              </Link>
+            </div>
+
+            <div className={styles.heroFolio}>
+              <span>BY ALENA BAYGOT</span>
+              <span>{String(sections.length).padStart(2, '0')} EDITORIAL CHAPTERS</span>
+            </div>
+          </div>
+
+          <div className={styles.heroMediaColumn}>
+            <figure className={styles.heroPlate}>
+              <div ref={mergedRef} className={styles.videoFrame}>
+                <video
+                  ref={videoRef}
+                  className={styles.backgroundVideo}
+                  src={videoSrc}
+                  poster={posterSrc}
+                  playsInline
+                  muted
+                  preload="auto"
+                  loop
+                  autoPlay
+                />
+              </div>
+              <figcaption className={styles.plateCaption}>
+                <span>FIG. 01 — SEASON SHOWREEL</span>
+                <span>FEATURED MOTION PLATE</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
       </header>
     );
-  }, [mergedRef, videoSrc, posterSrc, sections, t]);
+  }, [mergedRef, videoSrc, posterSrc, sections, t, prefix]);
 };

@@ -18,11 +18,11 @@ const App: FC = () => {
   return (
     <>
       <HeaderWithVideo sections={blocks} />
-      <div>
-        {blocks.map(block => (
-          <MainPageBlock key={block.path} block={block} />
+      <main>
+        {blocks.map((block, index) => (
+          <MainPageBlock key={block.path} block={block} chapterIndex={index} />
         ))}
-      </div>
+      </main>
     </>
   );
 };
