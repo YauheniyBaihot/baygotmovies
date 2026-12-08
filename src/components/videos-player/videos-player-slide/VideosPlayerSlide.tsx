@@ -74,8 +74,9 @@ const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlideProps
   );
 
   return (
-    <CarouselSlide key={nameKey} className={styles.container}>
-      <div className={styles.titleContainer}>
+    <CarouselSlide key={nameKey} className={styles.slide}>
+      <div className={styles.container}>
+        <div className={styles.titleContainer}>
         <Text truncate className={styles.titleDate}>
           {date &&
             t('common:intlDate', {
@@ -110,6 +111,7 @@ const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlideProps
         <div className={styles.videosContainer} data-count={youtubeIds.length}>
           {youtubeVideos}
         </div>
+      </div>
       </div>
     </CarouselSlide>
   );

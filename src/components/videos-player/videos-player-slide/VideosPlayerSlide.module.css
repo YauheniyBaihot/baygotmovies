@@ -1,8 +1,14 @@
+.slide {
+  height: 100%;
+}
+
 .container {
   display: grid;
   grid-template: 'title' auto 'videos' 1fr / minmax(0, 1fr);
   row-gap: 1.5rem;
 
+  box-sizing: border-box;
+  width: 100%;
   height: 100%;
   padding-inline: 4.25rem;
 

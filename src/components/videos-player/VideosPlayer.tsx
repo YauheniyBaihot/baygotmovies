@@ -122,7 +122,7 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
               getEmblaApi={setEmbla}
               height="100%"
               style={{overflow: 'hidden'}}
-              slideGap="xl"
+              slideGap={0}
               onSlideChange={onSlideChange}
               classNames={{
                 root: styles.carouselRoot,
