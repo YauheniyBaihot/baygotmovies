@@ -22,7 +22,7 @@ export const VideoTitle: FC<{
   const figLabel = figureNumber !== undefined ? `FIG. ${String(figureNumber).padStart(2, '0')}` : undefined;
 
   return (
-    <figcaption className={clsx(styles.block, className)} data-index={index}>
+    <div className={clsx(styles.block, className)} data-index={index}>
       <div className={styles.innerBlock}>
         <div className={styles.topRow}>
           {figLabel && <span className={styles.figureIndex}>{figLabel}</span>}
@@ -48,6 +48,6 @@ export const VideoTitle: FC<{
           </Title>
         )}
       </div>
-    </figcaption>
+    </div>
   );
 };

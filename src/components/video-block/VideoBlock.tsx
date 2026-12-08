@@ -4,7 +4,7 @@ import {Title} from '@mantine/core';
 import clsx from 'clsx';
 import {ParseKeys} from 'i18next';
 import {useT as useTranslation} from 'next-i18next/client';
-import {FC} from 'react';
+import {FC, Fragment} from 'react';
 
 import {AutoResizeMomentVideo} from '@/components/auto-resize-moment-video/AutoResizeMomentVideo';
 import {VideoTitle} from '@/components/video-title/VideoTitle';
@@ -48,7 +48,7 @@ export const VideoBlock: FC<{
   const blockVariant: keyof typeof config = `${moments.length}${hasTitle ? 't' : ''}`;
 
   const items = moments.map(({nameKey, source, date, title}, index) => (
-    <figure key={source} className={styles.plate} data-index={index}>
+    <Fragment key={source}>
       <AutoResizeMomentVideo className={styles.videoContainer} source={source} index={index} format={config[blockVariant][index]} />
       <VideoTitle
         nameKey={nameKey}
@@ -58,11 +58,12 @@ export const VideoBlock: FC<{
         index={index}
         figureNumber={figureOffset + index + 1}
       />
-    </figure>
+    </Fragment>
   ));
 
   return (
     <div className={clsx(className, styles.block)} data-variant={blockVariant}>
+      <div className={styles.border} />
       {items}
       {titleKey && subTitleKey && (
         <aside className={styles.titleContainer}>
