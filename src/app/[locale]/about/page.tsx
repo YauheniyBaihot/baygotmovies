@@ -7,7 +7,9 @@ const About: FC = () => {
   return (
     <>
       <Header />
-      <AboutMe />
+      <main>
+        <AboutMe />
+      </main>
     </>
   );
 };

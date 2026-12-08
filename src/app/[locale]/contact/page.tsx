@@ -24,7 +24,9 @@ const Contact: FC = () => {
   return (
     <>
       <Header />
-      <ContactMe onSubmit={handleSubmit} />
+      <main>
+        <ContactMe onSubmit={handleSubmit} />
+      </main>
     </>
   );
 };

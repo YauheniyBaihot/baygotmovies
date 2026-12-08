@@ -1,27 +1,152 @@
-.pageContainer {
+.page {
+  width: 100%;
   max-width: var(--mag-max-width);
   margin: 0 auto;
-  padding: var(--app-padding-y) var(--app-padding-x);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--app-padding-x) 0;
 }
 
-.container {
+.confirmationCard {
   display: flex;
-  flex-wrap: nowrap;
-  gap: var(--mantine-spacing-xl);
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
 
-  > * {
-    flex: 0 1 auto;
-  }
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1.5rem, 4.5vw, 4rem);
+  border: 1px solid var(--mag-rule-strong);
 
-  @media (max-width: $mantine-breakpoint-md) {
-    flex-direction: column;
-    align-items: stretch;
+  text-align: center;
+
+  background-color: var(--mag-paper-elevated);
+  box-shadow: var(--mag-card-shadow);
+}
+
+.folioKicker {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.kickerRule {
+  width: 2rem;
+  height: 1px;
+  background-color: var(--mag-rule-strong);
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    width: 1.25rem;
   }
 }
 
-.secondSection {
-  @media (max-width: $mantine-breakpoint-md) {
-    align-self: end;
+.folioDot {
+  color: var(--mag-rule-strong);
+}
+
+.headline {
+  margin: 0;
+  color: var(--mag-ink);
+  letter-spacing: -0.015em;
+}
+
+.accentRule {
+  width: 3.5rem;
+  height: 1px;
+  margin-block: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--mag-accent);
+}
+
+.bodyCopy {
+  max-width: 50ch;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--mag-ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.primaryAction {
+  min-width: 14rem;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--mag-rule-strong);
+
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mag-ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+
+  &:hover {
+    border-color: var(--mag-accent);
+    color: var(--mag-accent);
   }
+}
+
+.directContact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  align-items: center;
+
+  width: 100%;
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--mag-rule);
+}
+
+.contactEyebrow {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactDivider {
+  width: 1px;
+  height: 1rem;
+  background-color: var(--mag-rule);
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    display: none;
+  }
+}
+
+.email {
+  font-size: 0.9375rem;
+  letter-spacing: 0.03em;
 }

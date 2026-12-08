@@ -1,34 +1,106 @@
 'use client';
 
-import {Box, Group} from '@mantine/core';
-import {FC} from 'react';
+import {Button, Menu, MenuDropdown, MenuTarget, Stack} from '@mantine/core';
+import clsx from 'clsx';
+import {useT as useTranslation} from 'next-i18next/client';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
+import {FC, Fragment} from 'react';
 
-import {ContactMeButton} from '@/components/contact-me-button/ContactMeButton';
+import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
 import {SiteLogo} from '@/components/site-logo/SiteLogo';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
 
+import styles from './Header.module.css';
+
 export const Header: FC = () => {
+  const {t, i18n} = useTranslation();
+  const pathname = usePathname() || '/';
+  const prefix = i18n.language === 'lt' ? '/lt' : '';
+
+  const normalizedPath = pathname.replace(/^\/lt(?=\/|$)/, '') || '/';
+
+  const navItems = [
+    {
+      index: '01',
+      label: 'Home',
+      href: prefix || '/',
+      isActive: normalizedPath === '/',
+    },
+    {
+      index: '02',
+      label: t('aboutMe'),
+      href: `${prefix}/about`,
+      isActive: normalizedPath === '/about',
+    },
+    {
+      index: '03',
+      label: t('contactMe'),
+      href: `${prefix}/contact`,
+      isActive: normalizedPath === '/contact',
+    },
+  ];
+
   return (
-    <Box
-      component="header"
-      style={{
-        borderBottom: '1px solid var(--mag-rule-strong)',
-        backgroundColor: 'var(--mag-paper)',
-      }}
-    >
-      <Group
-        px="var(--app-padding-x)"
-        py="1.25rem"
-        wrap="nowrap"
-        justify="space-between"
-        style={{maxWidth: 'var(--mag-max-width)', margin: '0 auto'}}
-      >
-        <SiteLogo color="editorial-ink" size="compact" />
-        <Group justify="end" wrap="nowrap" gap="md">
-          <SocialLinks color="editorial-ink" />
-          <ContactMeButton variant="main-inversed" />
-        </Group>
-      </Group>
-    </Box>
+    <header className={styles.header}>
+      <div className={styles.mastheadBar}>
+        <div className={styles.mastheadInner}>
+          <div className={styles.issueMeta}>
+            <span>ISSUE NO. 01</span>
+            <span className={styles.metaDot} aria-hidden="true">
+              ·
+            </span>
+            <span>BRIDAL CINEMA</span>
+          </div>
+
+          <SiteLogo color="editorial-ink" size="compact" className={styles.logo} />
+
+          <div className={styles.utilityRight}>
+            <SocialLinks className={styles.contacts} color="editorial-ink" />
+            <span className={styles.utilityDivider} aria-hidden="true" />
+            <LanguageSwitcher className={styles.languageSwitcher} />
+            <Menu position="bottom-end" shadow="sm">
+              <MenuTarget>
+                <Button className={styles.mobileMenu} variant="main-inversed">
+                  {t('header.menu')}
+                </Button>
+              </MenuTarget>
+              <MenuDropdown p="md">
+                <Stack gap="xs">
+                  {navItems.map(({label, href, isActive}) => (
+                    <Button key={href} component={Link} href={href} variant={isActive ? 'main' : 'main-inversed'} fullWidth>
+                      {label}
+                    </Button>
+                  ))}
+                  <LanguageSwitcher asButton />
+                </Stack>
+              </MenuDropdown>
+            </Menu>
+          </div>
+        </div>
+      </div>
+
+      <nav className={styles.editorialNav} aria-label="Primary">
+        <div className={styles.editorialNavInner}>
+          {navItems.map(({index, label, href, isActive}, idx) => (
+            <Fragment key={href}>
+              {idx > 0 && (
+                <span className={styles.navSeparator} aria-hidden="true">
+                  /
+                </span>
+              )}
+              <Link
+                href={href}
+                className={clsx(styles.navLink, isActive && styles.navLinkActive)}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <span className={styles.navIndex}>{index}</span>
+                <span>{label}</span>
+              </Link>
+            </Fragment>
+          ))}
+        </div>
+      </nav>
+    </header>
   );
 };

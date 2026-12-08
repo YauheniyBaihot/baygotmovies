@@ -7,7 +7,9 @@ const Thanks: FC = () => {
   return (
     <>
       <Header />
-      <ThankYou />
+      <main>
+        <ThankYou />
+      </main>
     </>
   );
 };

@@ -1,4 +1,9 @@
 .emailMe {
   color: inherit;
   text-decoration: none;
+  transition: color 180ms ease;
+
+  &:hover {
+    color: var(--mag-accent);
+  }
 }

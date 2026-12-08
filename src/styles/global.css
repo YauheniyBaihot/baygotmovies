@@ -19,6 +19,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+main {
+  flex: 1;
+}
+
 ::selection {
   color: var(--mag-paper);
   background-color: var(--mag-accent);
@@ -49,5 +53,16 @@ body {
       --app-padding-y: 3rem;
       --app-play-button-size: 7.5rem;
     }
+  }
+
+  input[data-variant='unstyled']:focus,
+  textarea[data-variant='unstyled']:focus {
+    border-bottom-color: var(--mag-ink);
+    outline: none;
+  }
+
+  input[data-variant='unstyled'][data-error='true'],
+  textarea[data-variant='unstyled'][data-error='true'] {
+    border-bottom-color: var(--mag-error);
   }
 }
