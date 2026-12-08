@@ -52,7 +52,7 @@
   max-width: 30ch;
   margin: 0;
 
-  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-family: var(--mantine-font-family-headings);
   font-size: 1.0625rem;
   font-style: italic;
   line-height: 1.55;
@@ -83,7 +83,7 @@
 }
 
 .linkIndex {
-  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-family: var(--mantine-font-family-headings);
   font-size: 0.9375rem;
   font-style: italic;
   color: var(--mag-accent);

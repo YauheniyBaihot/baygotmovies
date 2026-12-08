@@ -15,7 +15,7 @@ export const ThankYou = () => {
     <div className={styles.pageContainer}>
       <div className={styles.container}>
         <Stack>
-          <Title order={3} ff="text">
+          <Title order={3}>
             <Trans t={t} i18nKey="thankYou.title" components={{1: <br />}} />
           </Title>
         </Stack>
@@ -25,7 +25,7 @@ export const ThankYou = () => {
           </Text>
           <Stack gap="sm" mt="xl">
             <Title order={3}>{t('contactMe')}</Title>
-            <SocialLinks />
+            <SocialLinks color="editorial-ink" />
             <EmailMe color="main-grey" />
           </Stack>
         </div>

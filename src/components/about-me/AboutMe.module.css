@@ -3,7 +3,8 @@
   grid-template: 'title img main' auto/ 4fr 3fr 5fr;
   gap: var(--mantine-spacing-xl);
 
-  margin-top: var(--app-padding-y);
+  max-width: var(--mag-max-width);
+  margin: var(--app-padding-y) auto 0;
   padding: 0 var(--app-padding-x);
 
   @media (max-width: $mantine-breakpoint-md) {

@@ -1,5 +1,6 @@
 .pageContainer {
-  margin-top: var(--app-padding-y);
+  max-width: var(--mag-max-width);
+  margin: var(--app-padding-y) auto 0;
   padding: 0 var(--app-padding-x);
 }
 
@@ -22,15 +23,5 @@
 .secondSection {
   @media (max-width: $mantine-breakpoint-md) {
     align-self: end;
-  }
-}
-
-.input {
-  input,
-  textarea {
-    border-top: none;
-    border-right: none;
-    border-bottom: solid 0.0625rem var(--mantine-color-main-grey-0);
-    border-left: none;
   }
 }

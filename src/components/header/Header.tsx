@@ -23,9 +23,9 @@ export const Header: FC = () => {
         justify="space-between"
         style={{maxWidth: 'var(--mag-max-width)', margin: '0 auto'}}
       >
-        <SiteLogo color="main-black" size="compact" />
+        <SiteLogo color="editorial-ink" size="compact" />
         <Group justify="end" wrap="nowrap" gap="md">
-          <SocialLinks color="main-black" />
+          <SocialLinks color="editorial-ink" />
           <ContactMeButton variant="main-inversed" />
         </Group>
       </Group>

@@ -60,15 +60,13 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
   const imageSizes = !sole ? '(min-width: 62em) 50vw,(max-width: 62em) 100vw' : '100vw';
 
   return (
-    <div className={styles.container} data-vertical={vertical}>
-      <div className={styles.innerContainer}>
-        <div ref={contentBoxRef} className={styles.contentBox}>
-          <Image src={preview} fill alt="Film preview" sizes={imageSizes} className={styles.previewImage} />
-          <ActionIcon className={styles.playButton} onClick={handleClick} variant="transparent" aria-label="Play" color="transparent-white" size="var(--app-play-button-size)">
-            <PlayIcon />
-          </ActionIcon>
-          <div id={containerId}></div>
-        </div>
+    <div className={styles.container} data-vertical={vertical} data-sole={sole}>
+      <div ref={contentBoxRef} className={styles.contentBox}>
+        <Image src={preview} fill alt="Film preview" sizes={imageSizes} className={styles.previewImage} />
+        <ActionIcon className={styles.playButton} onClick={handleClick} variant="transparent" aria-label="Play" color="transparent-white">
+          <PlayIcon />
+        </ActionIcon>
+        <div id={containerId}></div>
       </div>
     </div>
   );

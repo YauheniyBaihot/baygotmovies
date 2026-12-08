@@ -37,7 +37,7 @@
 }
 
 .chapterNumeral {
-  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-family: var(--mantine-font-family-headings);
   font-size: clamp(2.5rem, 3.6vw, 3.75rem);
   font-weight: 300;
   font-style: italic;
@@ -71,9 +71,6 @@
 .heading {
   margin: 0;
 
-  font-family: var(--font-editorial-serif), Georgia, serif;
-  font-size: clamp(2.25rem, 3.8vw, 3.75rem);
-  font-weight: 400;
   line-height: 1;
   color: var(--mag-ink);
   text-align: center;

@@ -45,17 +45,19 @@ export const ContactMe: FC<{
     <div className={styles.pageContainer}>
       <div className={styles.container}>
         <Stack>
-          <Title order={3} ff="text">
+          <Title order={3}>
             <Trans t={t} i18nKey="contactMePage.title" components={{1: <br />}} />
           </Title>
 
           <form onSubmit={formOnSubmit(handleSubmit)}>
             <Stack>
-              <Title order={3}>{t('contactMePage.subTitle')}</Title>
-              <TextInput {...getInputProps('name')} className={styles.input} size="md" variant="unstyled" radius={0} placeholder={`${t('contactMePage.name')}*`} />
-              <TextInput {...getInputProps('email')} className={styles.input} size="md" variant="unstyled" radius={0} placeholder={`${t('contactMePage.email')}*`} />
-              <Textarea {...getInputProps('message')} className={styles.input} size="md" variant="unstyled" radius={0} placeholder={`${t('contactMePage.message')}`} />
-              <Text>{t('contactMePage.requiredFields')}</Text>
+              <Title order={4}>{t('contactMePage.subTitle')}</Title>
+              <TextInput {...getInputProps('name')} placeholder={`${t('contactMePage.name')}*`} />
+              <TextInput {...getInputProps('email')} placeholder={`${t('contactMePage.email')}*`} />
+              <Textarea {...getInputProps('message')} placeholder={`${t('contactMePage.message')}`} />
+              <Text c="main-grey" fz="sm">
+                {t('contactMePage.requiredFields')}
+              </Text>
               <Button type="submit" loading={loading}>
                 {t('contactMePage.submit')}
               </Button>
@@ -68,7 +70,7 @@ export const ContactMe: FC<{
           </Text>
           <Stack gap="sm" mt="xl">
             <Title order={3}>{t('contactMe')}</Title>
-            <SocialLinks />
+            <SocialLinks color="editorial-ink" />
             <EmailMe color="main-grey" />
           </Stack>
         </div>

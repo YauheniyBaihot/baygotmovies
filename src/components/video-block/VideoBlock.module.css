@@ -45,9 +45,7 @@
 .pullQuote {
   margin: 0;
 
-  font-family: var(--font-editorial-serif), Georgia, serif;
   font-size: clamp(1.45rem, 2.1vw, 2.25rem);
-  font-weight: 400;
   font-style: italic;
   line-height: 1.24;
   color: var(--mag-ink);

@@ -107,7 +107,9 @@ const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlideProps
       </div>
 
       <div className={styles.box}>
-        <div className={styles.videosContainer}>{youtubeVideos}</div>
+        <div className={styles.videosContainer} data-count={youtubeIds.length}>
+          {youtubeVideos}
+        </div>
       </div>
     </CarouselSlide>
   );

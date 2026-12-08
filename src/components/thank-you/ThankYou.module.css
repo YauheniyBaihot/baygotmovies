@@ -1,4 +1,6 @@
 .pageContainer {
+  max-width: var(--mag-max-width);
+  margin: 0 auto;
   padding: var(--app-padding-y) var(--app-padding-x);
 }
 

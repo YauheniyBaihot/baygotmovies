@@ -72,6 +72,10 @@
 .carouselControls {
   top: 58%;
   padding-inline: 0.25rem;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    display: none;
+  }
 }
 
 .carouselControl {

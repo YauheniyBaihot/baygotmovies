@@ -1,18 +1,4 @@
 :root {
-  --mag-paper: #f7f4ee;
-  --mag-paper-elevated: #faf8f4;
-  --mag-paper-muted: #efece4;
-  --mag-ink: #141413;
-  --mag-ink-soft: #4a4640;
-  --mag-ink-muted: #736c62;
-  --mag-rule: #d8d0c4;
-  --mag-rule-strong: #b8afa2;
-  --mag-accent: #6b2d2c;
-  --mag-accent-hover: #52201f;
-  --mag-champagne: #c9a66b;
-  --mag-champagne-light: #e5c898;
-  --mag-max-width: 92rem;
-
   scroll-behavior: smooth;
   min-width: 20rem;
 }
@@ -24,6 +10,7 @@ body {
 
   min-height: 100vh;
 
+  font-family: var(--mantine-font-family);
   color: var(--mag-ink);
 
   background-color: var(--mag-paper);
@@ -47,31 +34,20 @@ body {
     --app-block-height: 100vh;
     --app-block-min-height: 40rem;
     --app-block-max-height: 220vw;
-    --app-play-button-size: 6.5rem;
-    --mantine-color-body: var(--mag-paper);
-    --mantine-color-text: var(--mag-ink);
-    --mantine-color-placeholder: var(--mag-ink-muted);
+    --app-play-button-size: 6rem;
 
     @media (max-width: $mantine-breakpoint-xs) {
-      --mantine-h1-font-size: 1.75rem;
-      --mantine-h3-font-size: 1.125rem;
-      --mantine-h4-font-size: 1rem;
-      --mantine-font-size-md: 0.875rem;
       --app-button-height: 2.375rem;
       --app-padding-x: 1rem;
       --app-padding-y: 1.25rem;
-      --app-play-button-size: 4.5rem;
+      --app-play-button-size: 4.25rem;
     }
 
     @media (min-width: $mantine-breakpoint-xxl) {
-      --mantine-h1-font-size: 3.5rem;
-      --mantine-h3-font-size: 2rem;
-      --mantine-h4-font-size: 1.5rem;
-      --mantine-font-size-md: 1rem;
       --app-button-height: 2.875rem;
       --app-padding-x: 6rem;
       --app-padding-y: 3rem;
-      --app-play-button-size: 8rem;
+      --app-play-button-size: 7.5rem;
     }
   }
 }

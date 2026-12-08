@@ -31,7 +31,7 @@ export const NavigationMenu: FC<NavigationMenuProps> = ({className, sections}) =
         </Button>
       </MenuTarget>
 
-      <MenuDropdown p="md" style={{backgroundColor: 'var(--mag-paper-elevated)', border: '1px solid var(--mag-rule-strong)', borderRadius: 0}}>
+      <MenuDropdown p="md">
         <Stack gap="xs">
           {links}
           <Button component={Link} href={`${prefix}/about`} variant="main-inversed" fullWidth>

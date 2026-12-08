@@ -39,7 +39,7 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
       <div className={styles.footer}>
         <div className={styles.brandCol}>
           <span className={styles.colEyebrow}>COLOPHON · ISSUE 01</span>
-          <SiteLogo className={styles.logo} color="main-black" size="compact" />
+          <SiteLogo className={styles.logo} color="editorial-ink" size="compact" />
           <p className={styles.colophonNote}>
             Bespoke wedding &amp; editorial films by Alena Baygot. Captured with unscripted honesty across Europe and beyond.
           </p>
@@ -66,8 +66,8 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
 
         <Stack gap="sm" className={styles.contacts}>
           <span className={styles.colEyebrow}>{t('contacts')}</span>
-          <SocialLinks color="main-black" />
-          <EmailMe className={styles.email} color="main-black" />
+          <SocialLinks color="editorial-ink" />
+          <EmailMe className={styles.email} color="editorial-ink" />
           <ContactMeButton className={styles.contactButton} variant="main" />
         </Stack>
       </div>

@@ -9,7 +9,7 @@
   max-height: var(--app-block-max-height);
   border-bottom: 1px solid var(--mag-rule-strong);
 
-  background-color: #141413;
+  background-color: var(--mag-cinema-bg);
 }
 
 .backgroundVideo {
@@ -31,8 +31,14 @@
   inset: 0;
 
   background:
-    linear-gradient(180deg, rgb(14 13 12 / 64%) 0%, rgb(14 13 12 / 18%) 24%, rgb(14 13 12 / 8%) 52%, rgb(14 13 12 / 74%) 100%),
-    radial-gradient(ellipse 75% 65% at 15% 88%, rgb(14 13 12 / 58%) 0%, transparent 70%);
+    linear-gradient(
+      180deg,
+      var(--mag-on-media-scrim-top) 0%,
+      var(--mag-on-media-scrim-mid) 24%,
+      var(--mag-on-media-scrim-low) 52%,
+      var(--mag-on-media-scrim-bottom) 100%
+    ),
+    radial-gradient(ellipse 75% 65% at 15% 88%, var(--mag-on-media-scrim-radial) 0%, transparent 70%);
 }
 
 .overlay {
@@ -49,12 +55,12 @@
 
 .topChrome {
   width: 100%;
-  color: var(--mag-paper);
+  color: var(--mag-on-media);
   backdrop-filter: blur(4px);
 }
 
 .mastheadBar {
-  border-bottom: 1px solid rgb(247 244 238 / 20%);
+  border-bottom: 1px solid var(--mag-on-media-rule);
 }
 
 .mastheadInner {
@@ -82,7 +88,7 @@
 
   font-size: 0.6875rem;
   font-weight: 500;
-  color: rgb(247 244 238 / 82%);
+  color: var(--mag-on-media-soft);
   text-transform: uppercase;
   letter-spacing: 0.18em;
 
@@ -97,7 +103,7 @@
 
 .logo {
   justify-self: center;
-  text-shadow: 0 2px 18px rgb(14 13 12 / 45%);
+  text-shadow: var(--mag-on-media-text-shadow);
 
   @media (max-width: $mantine-breakpoint-md) {
     justify-self: start;
@@ -114,7 +120,7 @@
 .utilityDivider {
   width: 1px;
   height: 1rem;
-  background-color: rgb(247 244 238 / 26%);
+  background-color: var(--mag-on-media-rule);
 
   @media (max-width: $mantine-breakpoint-md) {
     display: none;
@@ -128,7 +134,7 @@
 
 .languageSwitcher {
   font-size: 0.6875rem;
-  color: var(--mag-paper);
+  color: var(--mag-on-media);
   transition: color 180ms ease;
 
   &:hover {
@@ -139,17 +145,17 @@
 .headerCta {
   height: 2.125rem;
   padding-inline: 1.125rem;
-  border-color: rgb(247 244 238 / 65%);
+  border-color: var(--mag-on-media-rule-strong);
 
   font-size: 0.6875rem;
-  color: var(--mag-paper);
+  color: var(--mag-on-media);
 
-  background-color: rgb(20 20 19 / 28%);
+  background-color: var(--mag-on-media-surface);
 
   &:hover {
-    border-color: var(--mag-paper);
-    color: var(--mag-ink);
-    background-color: var(--mag-paper);
+    border-color: var(--mag-on-media);
+    color: var(--mag-on-media-ink);
+    background-color: var(--mag-on-media);
   }
 
   @media (max-width: $mantine-breakpoint-md) {
@@ -165,17 +171,17 @@
 
     height: 2.125rem;
     padding-inline: 1rem;
-    border-color: rgb(247 244 238 / 65%);
+    border-color: var(--mag-on-media-rule-strong);
 
     font-size: 0.6875rem;
-    color: var(--mag-paper);
+    color: var(--mag-on-media);
 
-    background-color: rgb(20 20 19 / 34%);
+    background-color: var(--mag-on-media-surface);
   }
 }
 
 .editorialNav {
-  border-bottom: 1px solid rgb(247 244 238 / 14%);
+  border-bottom: 1px solid var(--mag-on-media-rule-soft);
 
   @media (max-width: $mantine-breakpoint-md) {
     display: none;
@@ -201,9 +207,9 @@
 
   font-size: 0.75rem;
   font-weight: 500;
-  color: rgb(247 244 238 / 92%);
+  color: var(--mag-on-media-soft);
   text-decoration: none;
-  text-shadow: 0 1px 10px rgb(14 13 12 / 55%);
+  text-shadow: var(--mag-on-media-text-shadow);
   text-transform: uppercase;
   letter-spacing: 0.16em;
 
@@ -215,7 +221,7 @@
 }
 
 .navIndex {
-  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-family: var(--mantine-font-family-headings);
   font-size: 0.875rem;
   font-style: italic;
   color: var(--mag-champagne-light);
@@ -224,7 +230,7 @@
 
 .navSeparator {
   font-size: 0.75rem;
-  color: rgb(247 244 238 / 36%);
+  color: var(--mag-on-media-subtle);
 }
 
 .heroContent {
@@ -265,13 +271,8 @@
 
 .heroTitle {
   margin: 0;
-
-  font-family: var(--font-editorial-serif), Georgia, serif;
-  font-size: clamp(2.5rem, 4.4vw, 4.75rem);
-  font-weight: 400;
-  line-height: 1.04;
-  color: var(--mag-paper-elevated);
-  text-shadow: 0 4px 28px rgb(14 13 12 / 48%);
+  color: var(--mag-on-media-elevated);
+  text-shadow: var(--mag-on-media-text-shadow);
   letter-spacing: -0.015em;
 }
 
@@ -279,19 +280,19 @@
   width: 4rem;
   height: 1px;
   margin-block: 1.375rem;
-  background-color: rgb(247 244 238 / 48%);
+  background-color: var(--mag-on-media-rule-strong);
 }
 
 .heroDeck {
   max-width: 38ch;
   margin: 0 0 1.875rem;
 
-  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-family: var(--mantine-font-family-headings);
   font-size: clamp(1.125rem, 1.35vw, 1.4rem);
   font-style: italic;
   line-height: 1.5;
-  color: rgb(247 244 238 / 90%);
-  text-shadow: 0 2px 16px rgb(14 13 12 / 45%);
+  color: var(--mag-on-media-soft);
+  text-shadow: var(--mag-on-media-text-shadow);
 }
 
 .heroActions {
@@ -305,13 +306,13 @@
 
 .heroCta {
   min-width: 11.5rem;
-  border-color: var(--mag-paper);
-  color: var(--mag-ink);
-  background-color: var(--mag-paper);
+  border-color: var(--mag-on-media);
+  color: var(--mag-on-media-ink);
+  background-color: var(--mag-on-media);
 
   &:hover {
     border-color: var(--mag-accent);
-    color: var(--mag-paper);
+    color: var(--mag-button-hover-color);
     background-color: var(--mag-accent);
   }
 }
@@ -322,11 +323,11 @@
   align-items: center;
 
   padding-bottom: 0.25rem;
-  border-bottom: 1px solid rgb(247 244 238 / 70%);
+  border-bottom: 1px solid var(--mag-on-media-rule-strong);
 
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--mag-paper);
+  color: var(--mag-on-media);
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -348,11 +349,11 @@
   justify-content: space-between;
 
   padding-top: 1rem;
-  border-top: 1px solid rgb(247 244 238 / 22%);
+  border-top: 1px solid var(--mag-on-media-rule);
 
   font-size: 0.6875rem;
   font-weight: 500;
-  color: rgb(247 244 238 / 76%);
+  color: var(--mag-on-media-muted);
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
