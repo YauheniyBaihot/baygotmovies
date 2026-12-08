@@ -42,7 +42,7 @@ export const LanguageSwitcher: FC<{asButton?: boolean; className?: string}> = ({
       {localeButtonText}
     </Button>
   ) : (
-    <Link href={targetHref} onClick={handleClick} className={className} style={{color: 'inherit', textDecoration: 'none'}}>
+    <Link href={targetHref} onClick={handleClick} className={className} style={{textDecoration: 'none'}}>
       {localeButtonText}
     </Link>
   );

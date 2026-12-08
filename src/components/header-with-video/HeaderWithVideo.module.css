@@ -49,6 +49,7 @@
 
 .topChrome {
   width: 100%;
+  color: var(--mag-paper);
   backdrop-filter: blur(4px);
 }
 
