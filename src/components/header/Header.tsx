@@ -18,7 +18,7 @@ export const Header: FC = () => {
   const pathname = usePathname() || '/';
   const prefix = i18n.language === 'lt' ? '/lt' : '';
 
-  const normalizedPath = pathname.replace(/^\/lt(?=\/|$)/, '') || '/';
+  const normalizedPath = pathname.replace(/^\/(en|lt)(?=\/|$)/, '') || '/';
 
   const navItems = [
     {
