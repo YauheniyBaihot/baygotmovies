@@ -41,7 +41,7 @@ export function AboutMe() {
                 src="/version2/me.jpg"
                 alt="My photo"
                 fill
-                sizes="(min-width: 62em) 36vw, 92vw"
+                sizes="(min-width: 62em) 28rem, 92vw"
                 priority
               />
             </div>
