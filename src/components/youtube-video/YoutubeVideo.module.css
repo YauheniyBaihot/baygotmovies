@@ -1,11 +1,24 @@
-.innerContainer {
+.container {
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  aspect-ratio: 16/9;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   height: 100%;
+  min-height: 0;
+
+  &[data-vertical='true'] {
+    .contentBox {
+      width: min(calc(100cqw - 1.5rem), calc((100cqh - 1.5rem) * 9 / 16));
+      height: min(calc(100cqh - 1.5rem), calc((100cqw - 1.5rem) * 16 / 9));
+    }
+
+    .previewImage {
+      object-fit: contain;
+    }
+  }
 }
 
 .contentBox {
@@ -16,36 +29,53 @@
   align-items: center;
   justify-content: center;
 
-  aspect-ratio: 16/9;
-  width: 100%;
+  width: min(calc(100cqw - 1.5rem), calc((100cqh - 1.5rem) * 16 / 9));
+  height: min(calc(100cqh - 1.5rem), calc((100cqw - 1.5rem) * 9 / 16));
+
+  background-color: var(--mag-cinema-bg);
+  box-shadow:
+    0 0 0 0.5rem var(--mag-paper-elevated),
+    0 0 0 calc(0.5rem + 1px) var(--mag-rule-strong);
 
   iframe {
     position: absolute;
-  }
-}
+    z-index: 3;
+    inset: 0;
 
-.container {
-  overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &[data-vertical='true'] {
-    .innerContainer {
-      aspect-ratio: 9/16;
-    }
-
-    .contentBox {
-      aspect-ratio: 9/16;
-    }
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 }
 
 .previewImage {
-  object-fit: contain;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .playButton {
+  --ai-size: clamp(3.25rem, 16cqw, var(--app-play-button-size));
+
+  z-index: 2;
+
+  padding: clamp(0.85rem, 3.2cqw, 1.35rem);
+  border: 1px solid var(--mag-play-border);
+  border-radius: 50%;
+
+  background-color: var(--mag-play-bg);
+  backdrop-filter: blur(4px);
+
+  transition:
+    transform 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+
+  &:hover {
+    transform: scale(1.06);
+    border-color: var(--mag-on-media-elevated);
+    background-color: var(--mag-play-hover-bg);
+  }
+
   svg {
     width: 100%;
     height: 100%;

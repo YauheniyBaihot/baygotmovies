@@ -1,9 +1,13 @@
-﻿import {Group} from '@mantine/core';
+import {Group} from '@mantine/core';
 import {FC} from 'react';
 
 import {SocialNetworkLink} from './social-network-link/SocialNetworkLink';
 
-export const SocialLinks: FC<{className?: string; color?: string}> = ({className, color}) => {
+export const SocialLinks: FC<{className?: string; color?: string; variant?: 'default' | 'masthead' | 'editorial'}> = ({
+  className,
+  color,
+  variant = 'default',
+}) => {
   const socialMedias = [
     {
       path: 'https://www.instagram.com/baygot_movies/',
@@ -23,10 +27,12 @@ export const SocialLinks: FC<{className?: string; color?: string}> = ({className
     },
   ];
 
-  const links = socialMedias.map(item => <SocialNetworkLink key={item.variant} {...item} color={color} />);
+  const links = socialMedias.map(item => <SocialNetworkLink key={item.variant} {...item} color={color} sizeVariant={variant} />);
+
+  const gap = variant === 'masthead' ? 4 : variant === 'editorial' ? 'sm' : 'xs';
 
   return (
-    <Group className={className} wrap="nowrap" gap="xs">
+    <Group className={className} wrap="nowrap" gap={gap}>
       {links}
     </Group>
   );

@@ -32,7 +32,8 @@ export const VideoBlock: FC<{
   titleKey?: ParseKeys<'data'>;
   subTitleKey?: ParseKeys<'data'>;
   className?: string;
-}> = ({moments, titleKey, subTitleKey, className}) => {
+  figureOffset?: number;
+}> = ({moments, titleKey, subTitleKey, className, figureOffset = 0}) => {
   const {t} = useTranslation('data');
 
   if (moments.length === 1) {
@@ -49,7 +50,14 @@ export const VideoBlock: FC<{
   const items = moments.map(({nameKey, source, date, title}, index) => (
     <Fragment key={source}>
       <AutoResizeMomentVideo className={styles.videoContainer} source={source} index={index} format={config[blockVariant][index]} />
-      <VideoTitle nameKey={nameKey} date={date} dateTitle={title} className={styles.videoContainerTitle} index={index} />
+      <VideoTitle
+        nameKey={nameKey}
+        date={date}
+        dateTitle={title}
+        className={styles.videoContainerTitle}
+        index={index}
+        figureNumber={figureOffset + index + 1}
+      />
     </Fragment>
   ));
 
@@ -58,14 +66,16 @@ export const VideoBlock: FC<{
       <div className={styles.border} />
       {items}
       {titleKey && subTitleKey && (
-        <div className={styles.titleContainer}>
+        <aside className={styles.titleContainer}>
           <div className={styles.titleInnerContainer}>
-            <Title>
-              <q>{t(titleKey)}</q>
+            <span className={styles.quoteEyebrow}>EDITORIAL NOTE</span>
+            <Title order={3} className={styles.pullQuote}>
+              &ldquo;{t(titleKey)}&rdquo;
             </Title>
-            <Title order={4}>{t(subTitleKey)}</Title>
+            <div className={styles.quoteRule} aria-hidden="true" />
+            <p className={styles.pullQuoteSub}>{t(subTitleKey)}</p>
           </div>
-        </div>
+        </aside>
       )}
     </div>
   );

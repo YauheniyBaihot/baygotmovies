@@ -37,42 +37,103 @@ export const ContactMe: FC<{
 
   const handleSubmit = async (values: ContactFormData) => {
     setLoading(true);
-    await onSubmit(values);
-    setLoading(false);
+    try {
+      await onSubmit(values);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className={styles.pageContainer}>
-      <div className={styles.container}>
-        <Stack>
-          <Title order={3} ff="text">
-            <Trans t={t} i18nKey="contactMePage.title" components={{1: <br />}} />
-          </Title>
+    <section className={styles.page}>
+      <header className={styles.dossierHeader}>
+        <div className={styles.folioRow}>
+          <div className={styles.folioKicker}>
+            <span>INQUIRIES</span>
+            <span className={styles.folioDot} aria-hidden="true">
+              ·
+            </span>
+            <span>BOOKING</span>
+          </div>
+          <span className={styles.folioMeta}>STUDIO DOSSIER · RESPONSE WITHIN 24H</span>
+        </div>
 
-          <form onSubmit={formOnSubmit(handleSubmit)}>
-            <Stack>
-              <Title order={3}>{t('contactMePage.subTitle')}</Title>
-              <TextInput {...getInputProps('name')} className={styles.input} size="md" variant="unstyled" radius={0} placeholder={`${t('contactMePage.name')}*`} />
-              <TextInput {...getInputProps('email')} className={styles.input} size="md" variant="unstyled" radius={0} placeholder={`${t('contactMePage.email')}*`} />
-              <Textarea {...getInputProps('message')} className={styles.input} size="md" variant="unstyled" radius={0} placeholder={`${t('contactMePage.message')}`} />
-              <Text>{t('contactMePage.requiredFields')}</Text>
-              <Button type="submit" loading={loading}>
-                {t('contactMePage.submit')}
-              </Button>
+        <Title order={1} className={styles.headline}>
+          <Trans t={t} i18nKey="contactMePage.title" components={{1: <br />}} />
+        </Title>
+      </header>
+
+      <div className={styles.dossierGrid}>
+        <aside className={styles.studioCol}>
+          <div className={styles.promiseBlock}>
+            <span className={styles.sectionEyebrow}>STUDIO RESPONSE</span>
+            <Text className={styles.promiseText}>
+              <Trans t={t} i18nKey="contactMePage.secondTitle" components={{1: <br />}} />
+            </Text>
+          </div>
+
+          <div className={styles.editorialRule} aria-hidden="true" />
+
+          <div className={styles.detailsList}>
+            <div className={styles.detailItem}>
+              <span className={styles.sectionEyebrow}>{t('contactMe')}</span>
+              <EmailMe className={styles.emailLink} color="editorial-ink" />
+            </div>
+
+            <div className={styles.detailItem}>
+              <span className={styles.sectionEyebrow}>SOCIAL &amp; MESSENGERS</span>
+              <SocialLinks color="editorial-ink" variant="editorial" />
+            </div>
+
+            <div className={styles.detailItem}>
+              <span className={styles.sectionEyebrow}>DESTINATION &amp; STUDIO</span>
+              <Text className={styles.locationText}>Warsaw · Europe · Worldwide</Text>
+            </div>
+          </div>
+        </aside>
+
+        <div className={styles.formPanel}>
+          <div className={styles.formHeader}>
+            <span className={styles.sectionEyebrow}>01 · DIRECT INQUIRY</span>
+            <Title order={3} className={styles.formTitle}>
+              {t('contactMePage.subTitle')}
+            </Title>
+          </div>
+
+          <form onSubmit={formOnSubmit(handleSubmit)} noValidate>
+            <Stack gap="lg">
+              <TextInput
+                {...getInputProps('name')}
+                label={`${t('contactMePage.name')} *`}
+                placeholder={t('contactMePage.name')}
+                autoComplete="name"
+              />
+              <TextInput
+                {...getInputProps('email')}
+                label={`${t('contactMePage.email')} *`}
+                placeholder={t('contactMePage.email')}
+                type="email"
+                autoComplete="email"
+              />
+              <Textarea
+                {...getInputProps('message')}
+                label={t('contactMePage.message')}
+                placeholder={t('contactMePage.message')}
+                autosize
+                minRows={4}
+                maxRows={8}
+              />
+
+              <div className={styles.formFooter}>
+                <Text className={styles.requiredNote}>{t('contactMePage.requiredFields')}</Text>
+                <Button type="submit" loading={loading} variant="main" className={styles.submitButton}>
+                  {t('contactMePage.submit')}
+                </Button>
+              </div>
             </Stack>
           </form>
-        </Stack>
-        <div className={styles.secondSection}>
-          <Text c="main-grey">
-            <Trans t={t} i18nKey="contactMePage.secondTitle" components={{1: <br />}} />
-          </Text>
-          <Stack gap="sm" mt="xl">
-            <Title order={3}>{t('contactMe')}</Title>
-            <SocialLinks />
-            <EmailMe color="main-grey" />
-          </Stack>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

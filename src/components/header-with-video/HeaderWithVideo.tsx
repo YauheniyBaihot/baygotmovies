@@ -3,9 +3,11 @@
 import {Title} from '@mantine/core';
 import {useElementSize, useIntersection, useMergedRef} from '@mantine/hooks';
 import {Trans, useT as useTranslation} from 'next-i18next/client';
+import Link from 'next/link';
 import {FC, useEffect, useMemo, useRef, useState} from 'react';
 
 import {ContactMeButton} from '@/components/contact-me-button/ContactMeButton';
+import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
 import {NavigationMenu} from '@/components/navigation-menu/NavigationMenu';
 import {SiteLogo} from '@/components/site-logo/SiteLogo';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
@@ -54,7 +56,7 @@ const calculateSrc = (source: string, width: number, height: number, actualHeigh
   return `${videosSrcPrefix}${source}_${closestAspectRatio(actualAspectRatio)}_${closestHeight(actualHeight, isIphone)}.webm`;
 };
 
-const calculatePosterSrc = (source: string, width: number, height: number, actualWidth: number, actualHeight: number, isIphone: boolean) => {
+const calculatePosterSrc = (source: string, width: number, height: number, actualWidth: number, actualHeight: number) => {
   if (actualHeight === 0) return undefined;
 
   const actualAspectRatio = height === 0 ? 1 : width / height;
@@ -65,7 +67,8 @@ const calculatePosterSrc = (source: string, width: number, height: number, actua
 const mainVideoSource = 'main-video';
 
 export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation(['common', 'data']);
+  const prefix = i18n.language === 'lt' ? '/lt' : '';
   const videoRef = useRef<HTMLVideoElement>(null);
   const {ref: elementSizeRef, height, width} = useElementSize();
   // Load and play when at least 5% of the video is visible
@@ -82,7 +85,7 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
     const actualContainerWidth = width * window.devicePixelRatio;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSrc(calculateSrc(mainVideoSource, width, height, actualContainerHeight, isIphone));
-    setPosterSrc(calculatePosterSrc(mainVideoSource, width, height, actualContainerWidth, actualContainerHeight, isIphone));
+    setPosterSrc(calculatePosterSrc(mainVideoSource, width, height, actualContainerWidth, actualContainerHeight));
   }, [height, width]);
 
   const isIntersecting = !!entry?.isIntersecting;
@@ -99,20 +102,74 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
   return useMemo(() => {
     return (
       <header ref={mergedRef} className={styles.header}>
-        <video ref={videoRef} className={styles.backgroundVideo} src={videoSrc} poster={posterSrc} playsInline muted preload="auto" loop autoPlay />
+        <video
+          ref={videoRef}
+          className={styles.backgroundVideo}
+          src={videoSrc}
+          poster={posterSrc}
+          playsInline
+          muted
+          preload="auto"
+          loop
+          autoPlay
+        />
+        <div className={styles.scrim} aria-hidden="true" />
 
-        <SiteLogo color="main-white" className={styles.logo} />
+        <div className={styles.overlay}>
+          <div className={styles.topBar}>
+            <div className={styles.topBarInner}>
+              <SiteLogo color="main-white" size="compact" className={styles.logo} />
 
-        <SocialLinks className={styles.contacts} color="main-white" />
+              <nav className={styles.editorialNav} aria-label="Primary">
+                {sections.map(({path, nameKey}) => (
+                  <Link key={path} href={`${prefix}/#${path}`} className={styles.navLink}>
+                    {t(nameKey, {ns: 'data'})}
+                  </Link>
+                ))}
+                <Link href={`${prefix}/about`} className={styles.navLink}>
+                  {t('aboutMe')}
+                </Link>
+              </nav>
 
-        <ContactMeButton className={styles.contactMe} variant="main-inversed" />
+              <div className={styles.utilityRight}>
+                <SocialLinks className={styles.contacts} color="main-white" variant="masthead" />
+                <span className={styles.utilityDivider} aria-hidden="true" />
+                <LanguageSwitcher className={styles.languageSwitcher} />
+                <span className={styles.utilityDivider} aria-hidden="true" />
+                <ContactMeButton className={styles.headerCta} variant="main-inversed" />
+                <NavigationMenu className={styles.mobileMenu} sections={sections} />
+              </div>
+            </div>
+          </div>
 
-        <NavigationMenu className={styles.menu} sections={sections} />
+          <section className={styles.heroContent}>
+            <div className={styles.heroInner}>
+              <Title order={1} className={styles.heroTitle}>
+                <Trans t={t} i18nKey="header.title" components={{1: <br />}} />
+              </Title>
 
-        <Title className={styles.title} c="main-white">
-          <Trans t={t} i18nKey="header.title" components={{1: <br />}} />
-        </Title>
+              <p className={styles.heroCaption}>
+                <span>WARSAW</span>
+                <span className={styles.captionDot} aria-hidden="true">
+                  ·
+                </span>
+                <span>WORLDWIDE</span>
+              </p>
+
+              <Link
+                href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`}
+                className={styles.scrollIndicator}
+                aria-label="Scroll to films"
+              >
+                <span className={styles.scrollHairline} aria-hidden="true" />
+                <span className={styles.scrollArrow} aria-hidden="true">
+                  ↓
+                </span>
+              </Link>
+            </div>
+          </section>
+        </div>
       </header>
     );
-  }, [mergedRef, videoSrc, posterSrc, sections, t]);
+  }, [mergedRef, videoSrc, posterSrc, sections, t, prefix]);
 };

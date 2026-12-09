@@ -5,7 +5,38 @@
 }
 
 .innerBlock {
-  display: flex;
-  flex-direction: column;
   max-width: 100%;
+}
+
+.topRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+
+  margin-bottom: 0.35rem;
+}
+
+.figureIndex {
+  flex-shrink: 0;
+
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.date {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  font-size: clamp(1.25rem, 1.55vw, 1.625rem);
+  line-height: 1.2;
+  color: var(--mag-ink);
 }

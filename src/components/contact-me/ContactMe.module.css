@@ -1,36 +1,189 @@
-.pageContainer {
-  margin-top: var(--app-padding-y);
-  padding: 0 var(--app-padding-x);
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
+  padding-inline: clamp(1.5rem, 4.5vw, 4rem);
 }
 
-.container {
+.dossierHeader {
+  padding-block: 1.5rem clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--mag-ink);
+  border-bottom: 1px solid var(--mag-rule);
+}
+
+.folioRow {
   display: flex;
-  flex-wrap: nowrap;
-  gap: var(--mantine-spacing-xl);
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
   justify-content: space-between;
 
-  > * {
-    flex: 0 1 auto;
-  }
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.folioKicker {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.folioDot {
+  color: var(--mag-rule-strong);
+}
+
+.folioMeta {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.headline {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--mag-ink);
+  letter-spacing: -0.015em;
+}
+
+.dossierGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  align-items: start;
+
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
 
   @media (max-width: $mantine-breakpoint-md) {
-    flex-direction: column;
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
-.secondSection {
-  @media (max-width: $mantine-breakpoint-md) {
-    align-self: end;
+.studioCol {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.25rem;
+}
+
+.promiseBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.sectionEyebrow {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.promiseText {
+  max-width: 34ch;
+
+  font-family: var(--mantine-font-family-headings);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.42;
+  color: var(--mag-ink);
+}
+
+.editorialRule {
+  width: 4rem;
+  height: 1px;
+  margin-block: clamp(1.75rem, 3vw, 2.5rem);
+  background-color: var(--mag-rule-strong);
+}
+
+.detailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  align-items: flex-start;
+
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--mag-rule);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
   }
 }
 
-.input {
-  input,
-  textarea {
-    border-top: none;
-    border-right: none;
-    border-bottom: solid 0.0625rem var(--mantine-color-main-grey-0);
-    border-left: none;
+.emailLink {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.locationText {
+  font-size: 0.875rem;
+  color: var(--mag-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.formPanel {
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border: 1px solid var(--mag-rule-strong);
+  background-color: var(--mag-paper-elevated);
+  box-shadow: var(--mag-card-shadow);
+}
+
+.formHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--mag-rule);
+}
+
+.formTitle {
+  margin: 0;
+  color: var(--mag-ink);
+}
+
+.formFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mag-rule);
+}
+
+.requiredNote {
+  font-size: 0.75rem;
+  color: var(--mag-ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.submitButton {
+  min-width: 11rem;
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    width: 100%;
+    min-width: 0;
   }
 }

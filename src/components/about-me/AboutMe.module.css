@@ -1,39 +1,212 @@
-﻿.block {
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
+  padding-inline: clamp(1.5rem, 4.5vw, 4rem);
+}
+
+.spreadHeader {
+  padding-block: 1.5rem clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--mag-ink);
+  border-bottom: 1px solid var(--mag-rule);
+}
+
+.folioRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.folioKicker {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.folioDot {
+  color: var(--mag-rule-strong);
+}
+
+.folioLocation {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.headline {
+  margin: 0;
+  color: var(--mag-ink);
+  letter-spacing: -0.015em;
+}
+
+.spreadGrid {
   display: grid;
-  grid-template: 'title img main' auto/ 4fr 3fr 5fr;
-  gap: var(--mantine-spacing-xl);
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  align-items: start;
 
-  margin-top: var(--app-padding-y);
-  padding: 0 var(--app-padding-x);
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
 
   @media (max-width: $mantine-breakpoint-md) {
-    grid-template:
-      'title title' auto
-      'empty img' auto
-      'main main' auto
-      / 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
-.title {
-  grid-area: title;
+.portraitCol {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0;
 }
 
-.mainText {
-  grid-area: main;
-  place-self: end;
-
-  @media (max-width: $mantine-breakpoint-md) {
-    margin-left: 10%;
-  }
+.portraitFrame {
+  padding: clamp(0.75rem, 1.4vw, 1.125rem);
+  border: 1px solid var(--mag-rule-strong);
+  background-color: var(--mag-paper-elevated);
+  box-shadow: var(--mag-card-shadow);
 }
 
 .imageContainer {
   position: relative;
-  grid-area: img;
-  aspect-ratio: 3/4;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background-color: var(--mag-paper-muted);
 }
 
 .image {
   object-fit: cover;
+}
+
+.portraitCaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--mag-rule);
+
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: var(--mag-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.editorialCol {
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(0rem, 1vw, 0.75rem);
+}
+
+.pullQuote {
+  margin: 0;
+  padding-left: clamp(1.25rem, 2.5vw, 2rem);
+  border-left: 2px solid var(--mag-accent);
+}
+
+.pullQuoteText {
+  margin: 0;
+
+  font-family: var(--mantine-font-family-headings);
+  font-size: clamp(1.375rem, 2.1vw, 1.9rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.38;
+  color: var(--mag-ink);
+}
+
+.editorialRule {
+  width: 4rem;
+  height: 1px;
+  margin-block: clamp(1.75rem, 3vw, 2.5rem);
+  background-color: var(--mag-rule-strong);
+}
+
+.bioBody {
+  max-width: 54ch;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--mag-ink-soft);
+
+  p {
+    margin: 0 0 1.35rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  p:first-of-type {
+    font-family: var(--mantine-font-family-headings);
+    font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--mag-ink);
+  }
+}
+
+.ctaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--mag-rule);
+}
+
+.ctaKicker {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--mag-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.portfolioLink {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--mag-rule-strong);
+
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mag-ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+
+  &:hover {
+    border-color: var(--mag-accent);
+    color: var(--mag-accent);
+  }
 }

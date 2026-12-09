@@ -14,9 +14,9 @@ export const LanguageSwitcher: FC<{asButton?: boolean; className?: string}> = ({
   const locales = i18nConfig.supportedLngs;
   const pathname = usePathname() || '/';
 
-  const localeDivider = <>&nbsp;|&nbsp;</>;
+  const localeDivider = <>&nbsp;/&nbsp;</>;
   const localeButtonText = locales.map((l, index) => (
-    <Text key={l} fw={currentLocale === l ? 'bold' : 'normal'} tt="uppercase">
+    <Text key={l} component="span" fw={currentLocale === l ? 600 : 400} tt="uppercase" fz="0.7rem" style={{letterSpacing: '0.16em'}}>
       {index !== 0 && localeDivider}
       {l}
     </Text>
@@ -38,12 +38,11 @@ export const LanguageSwitcher: FC<{asButton?: boolean; className?: string}> = ({
   };
 
   return asButton ? (
-    <Button component={Link} href={targetHref} onClick={handleClick} className={className}>
+    <Button component={Link} href={targetHref} onClick={handleClick} className={className} variant="main-inversed">
       {localeButtonText}
     </Button>
   ) : (
-    <Link href={targetHref} onClick={handleClick} className={className}>
-      {' '}
+    <Link href={targetHref} onClick={handleClick} className={className} style={{textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0}}>
       {localeButtonText}
     </Link>
   );

@@ -18,12 +18,14 @@ type VideosPlayerProps = {
   hideCloseButton?: boolean;
   onClose: () => void;
   blockNameKey: ParseKeys<'data'>;
+  chapterNumber?: string;
 };
 
-export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseButton = false, onClose, blockNameKey}) => {
-  const {t} = useTranslation();
+export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseButton = false, onClose, blockNameKey, chapterNumber}) => {
+  const {t} = useTranslation(['common', 'data']);
   const containerRef = useRef<HTMLDivElement>(null);
   const [embla, setEmbla] = useState<EmblaCarouselType | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
   const mapRef = useRef<Map<string, VideosPlayerSlidePropsRef> | null>(null);
 
   const getMap = () => {
@@ -55,7 +57,8 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
     embla?.scrollPrev();
   };
 
-  const onSlideChange = () => {
+  const onSlideChange = (index: number) => {
+    setActiveSlide(index);
     destroy();
   };
 
@@ -94,35 +97,68 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
 
   return (
     <Collapse expanded={opened} onTransitionEnd={handleTransitionEnd} transitionDuration={400}>
-      <div className={styles.container} ref={containerRef}>
-        <Carousel
-          draggable={false}
-          getEmblaApi={setEmbla}
-          height="100%"
-          style={{overflow: 'hidden'}}
-          slideGap="xl"
-          onSlideChange={onSlideChange}
-          nextControlIcon={<AccordionChevron style={{transform: `rotate(-90deg)`}} size="2rem" />}
-          previousControlIcon={<AccordionChevron style={{transform: `rotate(90deg)`}} size="2rem" />}
-          emblaOptions={{
-            loop: true,
-          }}
-        >
-          {slides}
-        </Carousel>
+      <div className={styles.screeningBand} ref={containerRef}>
+        <div className={styles.screeningInner}>
+          <div className={styles.screeningMasthead}>
+            <div className={styles.screeningLabelGroup}>
+              <span className={styles.screeningEyebrow}>FEATURE SCREENING</span>
+              {chapterNumber && (
+                <>
+                  <span className={styles.screeningDot} aria-hidden="true">
+                    ·
+                  </span>
+                  <span className={styles.screeningChapter}>CHAPTER {chapterNumber}</span>
+                </>
+              )}
+            </div>
+            <span className={styles.screeningCounter}>
+              REEL {String(activeSlide + 1).padStart(2, '0')} / {String(videos.length).padStart(2, '0')}
+            </span>
+          </div>
 
-        <Group justify="space-between" className={styles.controlsContainer}>
-          {!hideCloseButton && <Button onClick={handleClose}>{t('hideVideos')}</Button>}
-          <Group gap="0">
-            <Button variant="transparent" color="main-button-inversed" onClick={handlePrev}>
-              {t('prev')}
-            </Button>
-            <Text>|</Text>
-            <Button variant="transparent" color="main-button-inversed" onClick={handleNext}>
-              {t('next')}
-            </Button>
+          <div className={styles.carouselWrapper}>
+            <Carousel
+              draggable={false}
+              getEmblaApi={setEmbla}
+              height="100%"
+              style={{overflow: 'hidden'}}
+              slideGap={0}
+              onSlideChange={onSlideChange}
+              classNames={{
+                root: styles.carouselRoot,
+                control: styles.carouselControl,
+                controls: styles.carouselControls,
+              }}
+              nextControlIcon={<AccordionChevron style={{transform: 'rotate(-90deg)'}} size="1.5rem" />}
+              previousControlIcon={<AccordionChevron style={{transform: 'rotate(90deg)'}} size="1.5rem" />}
+              emblaOptions={{
+                loop: true,
+              }}
+            >
+              {slides}
+            </Carousel>
+          </div>
+
+          <Group justify="space-between" className={styles.controlsContainer}>
+            <div>
+              {!hideCloseButton && (
+                <Button variant="main-inversed" onClick={handleClose}>
+                  {t('hideVideos')}
+                </Button>
+              )}
+            </div>
+
+            <Group gap="xs" className={styles.navButtons}>
+              <Button variant="transparent" className={styles.navButton} onClick={handlePrev}>
+                &larr; {t('prev')}
+              </Button>
+              <Text className={styles.navDivider}>/</Text>
+              <Button variant="transparent" className={styles.navButton} onClick={handleNext}>
+                {t('next')} &rarr;
+              </Button>
+            </Group>
           </Group>
-        </Group>
+        </div>
       </div>
     </Collapse>
   );

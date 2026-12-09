@@ -1,4 +1,4 @@
-﻿.listItem {
+.listItem {
   display: inline-flex;
 }
 
@@ -16,5 +16,51 @@
 
   @media (min-width: $mantine-breakpoint-xl) {
     --ai-size: 2rem;
+  }
+}
+
+.icon.masthead {
+  --ai-size: 1.75rem;
+
+  opacity: 0.72;
+  transition: opacity 180ms ease;
+
+  svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.icon.editorial {
+  --ai-size: 2.375rem;
+  --ai-color: var(--mag-ink);
+  --ai-hover-color: var(--mag-accent);
+
+  border: 1px solid var(--mag-rule-strong);
+  color: var(--mag-ink);
+  background-color: transparent;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+
+  svg {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    --ai-color: var(--mag-accent);
+
+    border-color: var(--mag-accent);
+    color: var(--mag-accent);
+    background-color: var(--mag-paper-muted);
   }
 }

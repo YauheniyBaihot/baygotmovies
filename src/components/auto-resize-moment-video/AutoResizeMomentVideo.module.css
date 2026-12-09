@@ -1,22 +1,65 @@
 .container {
+  position: relative;
+  z-index: 1;
+
+  overflow: hidden;
   display: flex;
 
+  border: 1px solid var(--mag-rule);
+  border-radius: 2px;
+
+  background-color: var(--mag-cinema-card-bg);
+  box-shadow: var(--mag-card-shadow);
+
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease,
+    box-shadow 360ms ease;
+
+  &::after {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    background: radial-gradient(ellipse at center, transparent 54%, var(--mag-on-media-vignette) 100%);
+
+    transition: opacity 320ms ease;
+  }
+
+  &:hover {
+    z-index: 3;
+    transform: translateY(-4px);
+    border-color: var(--mag-card-border-hover);
+    box-shadow: var(--mag-card-shadow-hover);
+
+    &::after {
+      opacity: 0.72;
+    }
+
+    .video {
+      transform: scale(1.035);
+    }
+  }
+
   &[data-format='wide'] {
-    aspect-ratio: 16/9;
+    aspect-ratio: 16 / 9;
   }
 
   &[data-format='square'] {
-    aspect-ratio: 1/1;
+    aspect-ratio: 1 / 1;
   }
 
   &[data-format='vertical'] {
-    aspect-ratio: 2/3;
+    aspect-ratio: 2 / 3;
   }
 }
 
 .video {
   width: 100%;
   height: 100%;
-  border-radius: var(--mantine-radius-lg);
   object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
