@@ -49,7 +49,7 @@ export const ThankYou = () => {
         <div className={styles.directContact}>
           <span className={styles.contactEyebrow}>{t('contactMe')}</span>
           <div className={styles.contactRow}>
-            <SocialLinks color="editorial-ink" />
+            <SocialLinks color="editorial-ink" variant="editorial" />
             <span className={styles.contactDivider} aria-hidden="true" />
             <EmailMe className={styles.email} color="editorial-ink" />
           </div>

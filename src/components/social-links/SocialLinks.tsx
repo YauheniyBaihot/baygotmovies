@@ -3,7 +3,7 @@ import {FC} from 'react';
 
 import {SocialNetworkLink} from './social-network-link/SocialNetworkLink';
 
-export const SocialLinks: FC<{className?: string; color?: string; variant?: 'default' | 'masthead'}> = ({
+export const SocialLinks: FC<{className?: string; color?: string; variant?: 'default' | 'masthead' | 'editorial'}> = ({
   className,
   color,
   variant = 'default',
@@ -29,8 +29,10 @@ export const SocialLinks: FC<{className?: string; color?: string; variant?: 'def
 
   const links = socialMedias.map(item => <SocialNetworkLink key={item.variant} {...item} color={color} sizeVariant={variant} />);
 
+  const gap = variant === 'masthead' ? 4 : variant === 'editorial' ? 'sm' : 'xs';
+
   return (
-    <Group className={className} wrap="nowrap" gap={variant === 'masthead' ? 4 : 'xs'}>
+    <Group className={className} wrap="nowrap" gap={gap}>
       {links}
     </Group>
   );

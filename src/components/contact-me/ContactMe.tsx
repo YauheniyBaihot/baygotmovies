@@ -82,7 +82,7 @@ export const ContactMe: FC<{
 
             <div className={styles.detailItem}>
               <span className={styles.sectionEyebrow}>SOCIAL &amp; MESSENGERS</span>
-              <SocialLinks color="editorial-ink" />
+              <SocialLinks color="editorial-ink" variant="editorial" />
             </div>
 
             <div className={styles.detailItem}>

@@ -14,7 +14,7 @@ export type SocialNetworkLinkProps = {
   variant: string;
   path: string;
   color?: string;
-  sizeVariant?: 'default' | 'masthead';
+  sizeVariant?: 'default' | 'masthead' | 'editorial';
 };
 
 export function SocialNetworkLink(props: SocialNetworkLinkProps) {
@@ -47,7 +47,7 @@ export function SocialNetworkLink(props: SocialNetworkLinkProps) {
       href={path}
       target="_blank"
       color={color}
-      className={clsx(styles.icon, sizeVariant === 'masthead' && styles.masthead)}
+      className={clsx(styles.icon, sizeVariant === 'masthead' && styles.masthead, sizeVariant === 'editorial' && styles.editorial)}
     >
       {icon}
     </ActionIcon>
