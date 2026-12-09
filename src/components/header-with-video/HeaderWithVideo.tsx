@@ -4,7 +4,7 @@ import {Title} from '@mantine/core';
 import {useElementSize, useIntersection, useMergedRef} from '@mantine/hooks';
 import {Trans, useT as useTranslation} from 'next-i18next/client';
 import Link from 'next/link';
-import {FC, Fragment, useEffect, useMemo, useRef, useState} from 'react';
+import {FC, useEffect, useMemo, useRef, useState} from 'react';
 
 import {ContactMeButton} from '@/components/contact-me-button/ContactMeButton';
 import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
@@ -116,87 +116,56 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
         <div className={styles.scrim} aria-hidden="true" />
 
         <div className={styles.overlay}>
-          <div className={styles.topChrome}>
-            <div className={styles.mastheadBar}>
-              <div className={styles.mastheadInner}>
-                <div className={styles.issueMeta}>
-                  <span>ISSUE NO. 01</span>
-                  <span className={styles.metaDot} aria-hidden="true">
-                    ·
-                  </span>
-                  <span>BRIDAL CINEMA</span>
-                </div>
+          <div className={styles.topBar}>
+            <div className={styles.topBarInner}>
+              <SiteLogo color="main-white" size="compact" className={styles.logo} />
 
-                <SiteLogo color="main-white" size="compact" className={styles.logo} />
+              <nav className={styles.editorialNav} aria-label="Primary">
+                {sections.map(({path, nameKey}) => (
+                  <Link key={path} href={`${prefix}/#${path}`} className={styles.navLink}>
+                    {t(nameKey, {ns: 'data'})}
+                  </Link>
+                ))}
+                <Link href={`${prefix}/about`} className={styles.navLink}>
+                  {t('aboutMe')}
+                </Link>
+              </nav>
 
-                <div className={styles.utilityRight}>
-                  <SocialLinks className={styles.contacts} color="main-white" variant="masthead" />
-                  <span className={styles.utilityDivider} aria-hidden="true" />
-                  <LanguageSwitcher className={styles.languageSwitcher} />
-                  <span className={styles.utilityDivider} aria-hidden="true" />
-                  <ContactMeButton className={styles.headerCta} variant="main-inversed" />
-                  <NavigationMenu className={styles.mobileMenu} sections={sections} />
-                </div>
+              <div className={styles.utilityRight}>
+                <SocialLinks className={styles.contacts} color="main-white" variant="masthead" />
+                <span className={styles.utilityDivider} aria-hidden="true" />
+                <LanguageSwitcher className={styles.languageSwitcher} />
+                <span className={styles.utilityDivider} aria-hidden="true" />
+                <ContactMeButton className={styles.headerCta} variant="main-inversed" />
+                <NavigationMenu className={styles.mobileMenu} sections={sections} />
               </div>
             </div>
-
-            <nav className={styles.editorialNav} aria-label="Primary">
-              <div className={styles.editorialNavInner}>
-                {sections.map(({path, nameKey}, idx) => (
-                  <Fragment key={path}>
-                    {idx > 0 && (
-                      <span className={styles.navSeparator} aria-hidden="true">
-                        /
-                      </span>
-                    )}
-                    <Link href={`${prefix}/#${path}`} className={styles.navLink}>
-                      <span className={styles.navIndex}>{String(idx + 1).padStart(2, '0')}</span>
-                      <span>{t(nameKey, {ns: 'data'})}</span>
-                    </Link>
-                  </Fragment>
-                ))}
-                <span className={styles.navSeparator} aria-hidden="true">
-                  /
-                </span>
-                <Link href={`${prefix}/about`} className={styles.navLink}>
-                  <span>{t('aboutMe')}</span>
-                </Link>
-              </div>
-            </nav>
           </div>
 
           <section className={styles.heroContent}>
             <div className={styles.heroInner}>
-              <div className={styles.heroCopy}>
-                <div className={styles.heroEyebrow}>
-                  <span>FEATURE FILM</span>
-                  <span className={styles.eyebrowRule} aria-hidden="true" />
-                  <span>CURATED MOMENTS</span>
-                </div>
+              <Title order={1} className={styles.heroTitle}>
+                <Trans t={t} i18nKey="header.title" components={{1: <br />}} />
+              </Title>
 
-                <Title order={1} className={styles.heroTitle}>
-                  <Trans t={t} i18nKey="header.title" components={{1: <br />}} />
-                </Title>
+              <p className={styles.heroCaption}>
+                <span>WARSAW</span>
+                <span className={styles.captionDot} aria-hidden="true">
+                  ·
+                </span>
+                <span>WORLDWIDE</span>
+              </p>
 
-                <div className={styles.editorialRule} aria-hidden="true" />
-
-                <p className={styles.heroDeck}>
-                  Intimate wedding cinema crafted with editorial poise — unscripted emotion, honest laughter, and timeless movement.
-                </p>
-
-                <div className={styles.heroActions}>
-                  <ContactMeButton className={styles.heroCta} variant="main" />
-                  <Link href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`} className={styles.exploreLink}>
-                    <span>EXPLORE THE ISSUE</span>
-                    <span aria-hidden="true">↓</span>
-                  </Link>
-                </div>
-              </div>
-
-              <div className={styles.heroFolio}>
-                <span>BY ALENA BAYGOT · WARSAW · EUROPE · WORLDWIDE</span>
-                <span>{String(sections.length).padStart(2, '0')} EDITORIAL CHAPTERS</span>
-              </div>
+              <Link
+                href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`}
+                className={styles.scrollIndicator}
+                aria-label="Scroll to films"
+              >
+                <span className={styles.scrollHairline} aria-hidden="true" />
+                <span className={styles.scrollArrow} aria-hidden="true">
+                  ↓
+                </span>
+              </Link>
             </div>
           </section>
         </div>
