@@ -1,11 +1,12 @@
 'use client';
 
-import {Button, Menu, MenuDropdown, MenuTarget, Stack} from '@mantine/core';
+import {Box, Button, Menu, MenuDropdown, MenuTarget, Stack} from '@mantine/core';
 import {useT as useTranslation} from 'next-i18next/client';
 import Link from 'next/link';
 import {FC} from 'react';
 
 import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
+import {SocialLinks} from '@/components/social-links/SocialLinks';
 import {NavigationSection} from '@/models/site-block';
 
 type NavigationMenuProps = {
@@ -38,6 +39,9 @@ export const NavigationMenu: FC<NavigationMenuProps> = ({className, sections}) =
             {t('common:aboutMe')}
           </Button>
           <LanguageSwitcher asButton />
+          <Box pt="xs" style={{display: 'flex', justifyContent: 'center', borderTop: '1px solid var(--mag-rule)'}}>
+            <SocialLinks color="editorial-ink" variant="masthead" />
+          </Box>
         </Stack>
       </MenuDropdown>
     </Menu>

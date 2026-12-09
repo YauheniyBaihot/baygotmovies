@@ -18,3 +18,20 @@
     --ai-size: 2rem;
   }
 }
+
+.icon.masthead {
+  --ai-size: 1.75rem;
+
+  opacity: 0.72;
+  transition: opacity 180ms ease;
+
+  svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}

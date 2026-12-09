@@ -87,7 +87,7 @@ export const ContactMe: FC<{
 
             <div className={styles.detailItem}>
               <span className={styles.sectionEyebrow}>DESTINATION &amp; STUDIO</span>
-              <Text className={styles.locationText}>Vilnius · Europe · Worldwide</Text>
+              <Text className={styles.locationText}>Warsaw · Europe · Worldwide</Text>
             </div>
           </div>
         </aside>

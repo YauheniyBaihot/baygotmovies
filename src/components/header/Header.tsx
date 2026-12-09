@@ -56,7 +56,7 @@ export const Header: FC = () => {
           <SiteLogo color="editorial-ink" size="compact" className={styles.logo} />
 
           <div className={styles.utilityRight}>
-            <SocialLinks className={styles.contacts} color="editorial-ink" />
+            <SocialLinks className={styles.contacts} color="editorial-ink" variant="masthead" />
             <span className={styles.utilityDivider} aria-hidden="true" />
             <LanguageSwitcher className={styles.languageSwitcher} />
             <Menu position="bottom-end" shadow="sm">
@@ -73,6 +73,9 @@ export const Header: FC = () => {
                     </Button>
                   ))}
                   <LanguageSwitcher asButton />
+                  <div className={styles.mobileMenuSocials}>
+                    <SocialLinks color="editorial-ink" variant="masthead" />
+                  </div>
                 </Stack>
               </MenuDropdown>
             </Menu>

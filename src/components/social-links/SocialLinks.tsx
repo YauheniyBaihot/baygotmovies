@@ -3,7 +3,11 @@ import {FC} from 'react';
 
 import {SocialNetworkLink} from './social-network-link/SocialNetworkLink';
 
-export const SocialLinks: FC<{className?: string; color?: string}> = ({className, color}) => {
+export const SocialLinks: FC<{className?: string; color?: string; variant?: 'default' | 'masthead'}> = ({
+  className,
+  color,
+  variant = 'default',
+}) => {
   const socialMedias = [
     {
       path: 'https://www.instagram.com/baygot_movies/',
@@ -23,10 +27,10 @@ export const SocialLinks: FC<{className?: string; color?: string}> = ({className
     },
   ];
 
-  const links = socialMedias.map(item => <SocialNetworkLink key={item.variant} {...item} color={color} />);
+  const links = socialMedias.map(item => <SocialNetworkLink key={item.variant} {...item} color={color} sizeVariant={variant} />);
 
   return (
-    <Group className={className} wrap="nowrap" gap="xs">
+    <Group className={className} wrap="nowrap" gap={variant === 'masthead' ? 4 : 'xs'}>
       {links}
     </Group>
   );

@@ -1,4 +1,5 @@
 ﻿import {ActionIcon} from '@mantine/core';
+import clsx from 'clsx';
 import Link from 'next/link';
 import React from 'react';
 
@@ -13,10 +14,11 @@ export type SocialNetworkLinkProps = {
   variant: string;
   path: string;
   color?: string;
+  sizeVariant?: 'default' | 'masthead';
 };
 
 export function SocialNetworkLink(props: SocialNetworkLinkProps) {
-  const {variant, path, color} = props;
+  const {variant, path, color, sizeVariant = 'default'} = props;
 
   let icon;
 
@@ -38,7 +40,15 @@ export function SocialNetworkLink(props: SocialNetworkLinkProps) {
   }
 
   return (
-    <ActionIcon variant="transparent" aria-label={variant} component={Link} href={path} target="_blank" color={color} className={styles.icon}>
+    <ActionIcon
+      variant="transparent"
+      aria-label={variant}
+      component={Link}
+      href={path}
+      target="_blank"
+      color={color}
+      className={clsx(styles.icon, sizeVariant === 'masthead' && styles.masthead)}
+    >
       {icon}
     </ActionIcon>
   );

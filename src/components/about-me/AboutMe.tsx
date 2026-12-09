@@ -24,7 +24,7 @@ export function AboutMe() {
             </span>
             <span>PROFILE</span>
           </div>
-          <span className={styles.folioLocation}>VILNIUS · EUROPE · WORLDWIDE</span>
+          <span className={styles.folioLocation}>WARSAW · EUROPE · WORLDWIDE</span>
         </div>
 
         <Title order={1} className={styles.headline}>

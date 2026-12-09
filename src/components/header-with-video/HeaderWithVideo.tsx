@@ -130,7 +130,7 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
                 <SiteLogo color="main-white" size="compact" className={styles.logo} />
 
                 <div className={styles.utilityRight}>
-                  <SocialLinks className={styles.contacts} color="main-white" />
+                  <SocialLinks className={styles.contacts} color="main-white" variant="masthead" />
                   <span className={styles.utilityDivider} aria-hidden="true" />
                   <LanguageSwitcher className={styles.languageSwitcher} />
                   <span className={styles.utilityDivider} aria-hidden="true" />
@@ -194,7 +194,7 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
               </div>
 
               <div className={styles.heroFolio}>
-                <span>BY ALENA BAYGOT · VILNIUS · EUROPE · WORLDWIDE</span>
+                <span>BY ALENA BAYGOT · WARSAW · EUROPE · WORLDWIDE</span>
                 <span>{String(sections.length).padStart(2, '0')} EDITORIAL CHAPTERS</span>
               </div>
             </div>

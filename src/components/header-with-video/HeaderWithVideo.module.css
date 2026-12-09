@@ -74,8 +74,8 @@
   padding: 0.9rem var(--app-padding-x);
 
   @media (max-width: $mantine-breakpoint-md) {
-    grid-template-columns: auto 1fr;
-    gap: 1rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
     padding-block: 0.75rem;
   }
 }
@@ -112,9 +112,14 @@
 
 .utilityRight {
   display: flex;
+  flex-shrink: 0;
   gap: 0.875rem;
   align-items: center;
   justify-self: end;
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    gap: 0.625rem;
+  }
 }
 
 .utilityDivider {
@@ -130,6 +135,10 @@
 .contacts {
   display: flex;
   align-items: center;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    display: none;
+  }
 }
 
 .languageSwitcher {
@@ -168,6 +177,7 @@
 
   @media (max-width: $mantine-breakpoint-md) {
     display: inline-flex;
+    flex-shrink: 0;
 
     height: 2.125rem;
     padding-inline: 1rem;
@@ -175,8 +185,14 @@
 
     font-size: 0.6875rem;
     color: var(--mag-on-media);
+    white-space: nowrap;
 
     background-color: var(--mag-on-media-surface);
+  }
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    height: 2rem;
+    padding-inline: 0.875rem;
   }
 }
 
