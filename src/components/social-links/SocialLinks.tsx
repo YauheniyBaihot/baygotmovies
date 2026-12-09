@@ -1,4 +1,4 @@
-﻿import {Group} from '@mantine/core';
+import {Group} from '@mantine/core';
 import {FC} from 'react';
 
 import {SocialNetworkLink} from './social-network-link/SocialNetworkLink';

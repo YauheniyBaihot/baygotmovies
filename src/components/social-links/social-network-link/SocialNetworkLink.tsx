@@ -1,4 +1,4 @@
-﻿import {ActionIcon} from '@mantine/core';
+import {ActionIcon} from '@mantine/core';
 import clsx from 'clsx';
 import Link from 'next/link';
 import React from 'react';
