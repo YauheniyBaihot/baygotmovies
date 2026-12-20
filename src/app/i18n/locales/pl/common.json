@@ -8,6 +8,13 @@
   "next": "nast.",
   "hideVideos": "Ukryj",
   "contacts": "Kontakt",
+  "languageSwitcher": {
+    "switchTo": "Przełącz na {{language}}",
+    "languages": {
+      "en": "English",
+      "pl": "Polski"
+    }
+  },
   "location": {
     "warsaw": "Warszawa",
     "worldwide": "Cały świat",
