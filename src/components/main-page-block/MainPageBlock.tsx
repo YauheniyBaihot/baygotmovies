@@ -1,9 +1,9 @@
 'use client';
 
-import {Button, Title} from '@mantine/core';
+import {Button, Collapse, Title} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {useT as useTranslation} from 'next-i18next/client';
-import {FC, useMemo} from 'react';
+import {FC, useCallback, useMemo, useRef} from 'react';
 
 import {VideoBlock, getVisibleCaptionCount} from '@/components/video-block/VideoBlock';
 import {VideosPlayer} from '@/components/videos-player/VideosPlayer';
@@ -22,8 +22,16 @@ const BLOCK_CONFIG = [[1], [2], [3], [1, 2, 1], [2, 2, 1], [2, 3, 1], [2, 3, 2],
 
 export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) => {
   const {path, titleKey, subTitleKey, nameKey, works, moments, watchButtonKey, alwaysExpanded} = block;
-  const [playerOpened, {toggle: togglePlayer}] = useDisclosure(false);
+  const [playerOpened, {open: openPlayer, close: closePlayer}] = useDisclosure(false);
+  const playerWrapperRef = useRef<HTMLDivElement>(null);
   const {t} = useTranslation(['data', 'common']);
+
+  const handleHeaderWatchClick = useCallback(() => {
+    openPlayer();
+    requestAnimationFrame(() => {
+      playerWrapperRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  }, [openPlayer]);
 
   const chapterNumber = String(chapterIndex + 1).padStart(2, '0');
   const filmsCountLabel = t('common:chapter.filmsCount', {
@@ -81,8 +89,8 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
           <div className={styles.chapterActions}>
             <span className={styles.filmsCount}>{filmsCountLabel}</span>
             {!alwaysExpanded && (
-              <Button className={styles.headerWatchButton} variant="main-inversed" onClick={togglePlayer}>
-                {playerOpened ? t('common:hideVideos') : t(watchButtonKey)}
+              <Button className={styles.headerWatchButton} variant="main-inversed" onClick={handleHeaderWatchClick}>
+                {t(watchButtonKey)}
               </Button>
             )}
           </div>
@@ -91,17 +99,21 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
         {blocks && <div className={styles.spreads}>{blocks}</div>}
 
         {!alwaysExpanded && (
-          <div className={styles.screeningCtaRow}>
-            <span className={styles.ctaRule} aria-hidden="true" />
-            <Button className={styles.moreVideosButton} variant="main" onClick={togglePlayer}>
-              {playerOpened ? t('common:hideVideos') : t(watchButtonKey)}
-            </Button>
-            <span className={styles.ctaRule} aria-hidden="true" />
-          </div>
+          <Collapse expanded={!playerOpened} transitionDuration={260}>
+            <div className={styles.screeningCtaRow}>
+              <span className={styles.ctaRule} aria-hidden="true" />
+              <Button className={styles.moreVideosButton} variant="main" onClick={openPlayer}>
+                {t(watchButtonKey)}
+              </Button>
+              <span className={styles.ctaRule} aria-hidden="true" />
+            </div>
+          </Collapse>
         )}
       </div>
 
-      <VideosPlayer blockNameKey={nameKey} chapterNumber={chapterNumber} onClose={togglePlayer} opened={alwaysExpanded || playerOpened} videos={works} hideCloseButton={alwaysExpanded} />
+      <div className={styles.playerWrapper} ref={playerWrapperRef}>
+        <VideosPlayer blockNameKey={nameKey} chapterNumber={chapterNumber} onClose={closePlayer} opened={alwaysExpanded || playerOpened} videos={works} hideCloseButton={alwaysExpanded} />
+      </div>
     </section>
   );
 };
