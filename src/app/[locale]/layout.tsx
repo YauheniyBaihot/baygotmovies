@@ -32,7 +32,7 @@ const RootLayout: FC<RootLayoutProps> = async ({children, params}) => {
   const sections = siteBlocks.map(({path, nameKey}) => ({path, nameKey}));
 
   return (
-    <html lang={locale} className={`${editorialSerif.variable} ${editorialSans.variable}`} {...mantineHtmlProps}>
+    <html lang={locale} className={`${editorialSerif.variable} ${editorialSans.variable}`} data-scroll-behavior="smooth" {...mantineHtmlProps}>
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
         <Script src="https://www.youtube.com/iframe_api" strategy="lazyOnload" />
