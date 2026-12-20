@@ -71,7 +71,7 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
     });
   };
 
-  const imageSizes = !sole ? '(min-width: 62em) 50vw,(max-width: 62em) 100vw' : '100vw';
+  const imageSizes = vertical ? '(min-width: 62em) 24rem, 60vw' : !sole ? '(min-width: 92rem) 36rem, (min-width: 62em) 40vw, 92vw' : '(min-width: 92rem) 62rem, (min-width: 62em) 65vw, 92vw';
 
   return (
     <div className={styles.container} data-vertical={vertical} data-sole={sole}>
