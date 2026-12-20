@@ -34,7 +34,7 @@ export const VideoBlock: FC<{
   className?: string;
   figureOffset?: number;
 }> = ({moments, titleKey, subTitleKey, className, figureOffset = 0}) => {
-  const {t} = useTranslation('data');
+  const {t} = useTranslation(['data', 'common']);
 
   if (moments.length === 1) {
     titleKey = undefined;
@@ -68,7 +68,7 @@ export const VideoBlock: FC<{
       {titleKey && subTitleKey && (
         <aside className={styles.titleContainer}>
           <div className={styles.titleInnerContainer}>
-            <span className={styles.quoteEyebrow}>EDITORIAL NOTE</span>
+            <span className={styles.quoteEyebrow}>{t('common:videoBlock.editorialNote')}</span>
             <Title order={3} className={styles.pullQuote}>
               &ldquo;{t(titleKey)}&rdquo;
             </Title>

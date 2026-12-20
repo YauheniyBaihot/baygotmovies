@@ -120,7 +120,7 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
             <div className={styles.topBarInner}>
               <SiteLogo color="main-white" size="compact" className={styles.logo} />
 
-              <nav className={styles.editorialNav} aria-label="Primary">
+              <nav className={styles.editorialNav} aria-label={t('header.primaryNav')}>
                 {sections.map(({path, nameKey}) => (
                   <Link key={path} href={`${prefix}/#${path}`} className={styles.navLink}>
                     {t(nameKey, {ns: 'data'})}
@@ -149,17 +149,17 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
               </Title>
 
               <p className={styles.heroCaption}>
-                <span>WARSAW</span>
+                <span>{t('location.warsaw')}</span>
                 <span className={styles.captionDot} aria-hidden="true">
                   ·
                 </span>
-                <span>WORLDWIDE</span>
+                <span>{t('location.worldwide')}</span>
               </p>
 
               <Link
                 href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`}
                 className={styles.scrollIndicator}
-                aria-label="Scroll to films"
+                aria-label={t('header.scrollToFilms')}
               >
                 <span className={styles.scrollHairline} aria-hidden="true" />
                 <span className={styles.scrollArrow} aria-hidden="true">

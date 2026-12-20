@@ -18,11 +18,11 @@ export const ThankYou = () => {
       <div className={styles.confirmationCard}>
         <div className={styles.folioKicker}>
           <span className={styles.kickerRule} aria-hidden="true" />
-          <span>CONFIRMATION</span>
+          <span>{t('thankYou.confirmation')}</span>
           <span className={styles.folioDot} aria-hidden="true">
             ·
           </span>
-          <span>RECEIVED</span>
+          <span>{t('thankYou.received')}</span>
           <span className={styles.kickerRule} aria-hidden="true" />
         </div>
 
@@ -38,7 +38,7 @@ export const ThankYou = () => {
 
         <div className={styles.actions}>
           <Button component={Link} href={prefix || '/'} variant="main" className={styles.primaryAction}>
-            Return to Portfolio
+            {t('thankYou.returnToPortfolio')}
           </Button>
           <Link href={`${prefix}/about`} className={styles.secondaryLink}>
             <span>{t('aboutMe')}</span>

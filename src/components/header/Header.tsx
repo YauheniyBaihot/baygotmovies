@@ -23,7 +23,7 @@ export const Header: FC = () => {
   const navItems = [
     {
       index: '01',
-      label: 'Home',
+      label: t('header.home'),
       href: prefix || '/',
       isActive: normalizedPath === '/',
     },
@@ -46,11 +46,11 @@ export const Header: FC = () => {
       <div className={styles.mastheadBar}>
         <div className={styles.mastheadInner}>
           <div className={styles.issueMeta}>
-            <span>ISSUE NO. 01</span>
+            <span>{t('header.issueNumber', {number: '01'})}</span>
             <span className={styles.metaDot} aria-hidden="true">
               ·
             </span>
-            <span>BRIDAL CINEMA</span>
+            <span>{t('header.subtitle')}</span>
           </div>
 
           <SiteLogo color="editorial-ink" size="compact" className={styles.logo} />
@@ -83,7 +83,7 @@ export const Header: FC = () => {
         </div>
       </div>
 
-      <nav className={styles.editorialNav} aria-label="Primary">
+      <nav className={styles.editorialNav} aria-label={t('header.primaryNav')}>
         <div className={styles.editorialNavInner}>
           {navItems.map(({index, label, href, isActive}, idx) => (
             <Fragment key={href}>

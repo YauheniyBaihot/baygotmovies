@@ -38,20 +38,18 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
     <Box ref={ref} className={styles.footerWrapper} component="footer">
       <div className={styles.footer}>
         <div className={styles.brandCol}>
-          <span className={styles.colEyebrow}>COLOPHON · ISSUE 01</span>
+          <span className={styles.colEyebrow}>{t('footer.colophonEyebrow', {number: '01'})}</span>
           <SiteLogo className={styles.logo} color="editorial-ink" size="compact" />
-          <p className={styles.colophonNote}>
-            Bespoke wedding &amp; editorial films by Alena Baygot. Captured with unscripted honesty across Europe and beyond.
-          </p>
+          <p className={styles.colophonNote}>{t('footer.colophonNote')}</p>
         </div>
 
         <Stack gap="xs" className={styles.navCol}>
-          <span className={styles.colEyebrow}>INDEX</span>
+          <span className={styles.colEyebrow}>{t('footer.index')}</span>
           {siteLinks}
         </Stack>
 
         <Stack gap="xs" className={styles.navCol}>
-          <span className={styles.colEyebrow}>EDITORIAL</span>
+          <span className={styles.colEyebrow}>{t('footer.editorial')}</span>
           <Link href={`${prefix}/about`} className={styles.link}>
             {t('aboutMe')}
           </Link>
@@ -59,7 +57,7 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
             {t('contactMe')}
           </Link>
           <div className={styles.languageRow}>
-            <span className={styles.languageLabel}>EDITION</span>
+            <span className={styles.languageLabel}>{t('footer.edition')}</span>
             <LanguageSwitcher className={styles.link} />
           </div>
         </Stack>
@@ -74,9 +72,9 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
 
       <div className={styles.bottomBar}>
         <div className={styles.bottomInner}>
-          <Text className={styles.copyright}>&copy; {new Date().getFullYear()} BAYGOTMOVIES · BY ALENA BAYGOT</Text>
-          <button type="button" onClick={handleBackToTop} className={styles.backToTop} aria-label="Back to top">
-            <span>BACK TO TOP</span>
+          <Text className={styles.copyright}>{t('footer.copyright', {year: new Date().getFullYear()})}</Text>
+          <button type="button" onClick={handleBackToTop} className={styles.backToTop} aria-label={t('footer.backToTop')}>
+            <span>{t('footer.backToTop')}</span>
             <span className={styles.backToTopIcon} aria-hidden="true">
               <UpIcon />
             </span>

@@ -18,13 +18,13 @@ export function AboutMe() {
       <header className={styles.spreadHeader}>
         <div className={styles.folioRow}>
           <div className={styles.folioKicker}>
-            <span>THE FILMMAKER</span>
+            <span>{t('aboutMePage.kicker')}</span>
             <span className={styles.folioDot} aria-hidden="true">
               ·
             </span>
-            <span>PROFILE</span>
+            <span>{t('aboutMePage.profile')}</span>
           </div>
-          <span className={styles.folioLocation}>WARSAW · EUROPE · WORLDWIDE</span>
+          <span className={styles.folioLocation}>{t('location.full')}</span>
         </div>
 
         <Title order={1} className={styles.headline}>
@@ -39,7 +39,7 @@ export function AboutMe() {
               <Image
                 className={styles.image}
                 src="/version2/me.jpg"
-                alt="My photo"
+                alt={t('aboutMePage.portraitAlt')}
                 fill
                 sizes="(min-width: 62em) 28rem, 92vw"
                 priority
@@ -47,8 +47,8 @@ export function AboutMe() {
             </div>
           </div>
           <figcaption className={styles.portraitCaption}>
-            <span>FIG. 01 — ALENA BAYGOT</span>
-            <span>WEDDING FILMMAKER</span>
+            <span>{t('aboutMePage.portraitCaption')}</span>
+            <span>{t('aboutMePage.portraitRole')}</span>
           </figcaption>
         </figure>
 
@@ -66,11 +66,11 @@ export function AboutMe() {
           </Text>
 
           <div className={styles.ctaBlock}>
-            <span className={styles.ctaKicker}>INQUIRIES &amp; AVAILABILITY</span>
+            <span className={styles.ctaKicker}>{t('aboutMePage.ctaKicker')}</span>
             <div className={styles.ctaActions}>
               <ContactMeButton variant="main" />
               <Link href={prefix || '/'} className={styles.portfolioLink}>
-                <span>EXPLORE FILMS</span>
+                <span>{t('aboutMePage.exploreFilms')}</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>

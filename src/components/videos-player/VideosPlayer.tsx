@@ -101,18 +101,21 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
         <div className={styles.screeningInner}>
           <div className={styles.screeningMasthead}>
             <div className={styles.screeningLabelGroup}>
-              <span className={styles.screeningEyebrow}>FEATURE SCREENING</span>
+              <span className={styles.screeningEyebrow}>{t('videosPlayer.featureScreening')}</span>
               {chapterNumber && (
                 <>
                   <span className={styles.screeningDot} aria-hidden="true">
                     ·
                   </span>
-                  <span className={styles.screeningChapter}>CHAPTER {chapterNumber}</span>
+                  <span className={styles.screeningChapter}>{t('chapter.label', {number: chapterNumber})}</span>
                 </>
               )}
             </div>
             <span className={styles.screeningCounter}>
-              REEL {String(activeSlide + 1).padStart(2, '0')} / {String(videos.length).padStart(2, '0')}
+              {t('videosPlayer.reelCounter', {
+                current: String(activeSlide + 1).padStart(2, '0'),
+                total: String(videos.length).padStart(2, '0'),
+              })}
             </span>
           </div>
 

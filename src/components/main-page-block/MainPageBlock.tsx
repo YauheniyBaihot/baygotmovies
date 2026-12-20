@@ -26,7 +26,10 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
   const {t} = useTranslation(['data', 'common']);
 
   const chapterNumber = String(chapterIndex + 1).padStart(2, '0');
-  const filmsCountLabel = `${String(works.length).padStart(2, '0')} ${works.length === 1 ? 'FILM' : 'FILMS'}`;
+  const filmsCountLabel = t('common:chapter.filmsCount', {
+    count: works.length,
+    formattedCount: String(works.length).padStart(2, '0'),
+  });
 
   const momentsMemo = useMemo(() => {
     let acc = 0;
@@ -70,8 +73,10 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
           <div className={styles.chapterIndexGroup}>
             <span className={styles.chapterNumeral}>{chapterNumber}</span>
             <div className={styles.chapterMetaStack}>
-              <span className={styles.chapterEyebrow}>CHAPTER {chapterNumber}</span>
-              <span className={styles.chapterSubLabel}>{moments.length > 0 ? 'CURATED MOMENTS' : 'FEATURE ARCHIVE'}</span>
+              <span className={styles.chapterEyebrow}>{t('common:chapter.label', {number: chapterNumber})}</span>
+              <span className={styles.chapterSubLabel}>
+                {moments.length > 0 ? t('common:chapter.curatedMoments') : t('common:chapter.featureArchive')}
+              </span>
             </div>
           </div>
 

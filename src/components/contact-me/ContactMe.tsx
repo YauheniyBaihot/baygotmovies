@@ -49,13 +49,13 @@ export const ContactMe: FC<{
       <header className={styles.dossierHeader}>
         <div className={styles.folioRow}>
           <div className={styles.folioKicker}>
-            <span>INQUIRIES</span>
+            <span>{t('contactMePage.kickerInquiries')}</span>
             <span className={styles.folioDot} aria-hidden="true">
               ·
             </span>
-            <span>BOOKING</span>
+            <span>{t('contactMePage.kickerBooking')}</span>
           </div>
-          <span className={styles.folioMeta}>STUDIO DOSSIER · RESPONSE WITHIN 24H</span>
+          <span className={styles.folioMeta}>{t('contactMePage.dossierMeta')}</span>
         </div>
 
         <Title order={1} className={styles.headline}>
@@ -66,7 +66,7 @@ export const ContactMe: FC<{
       <div className={styles.dossierGrid}>
         <aside className={styles.studioCol}>
           <div className={styles.promiseBlock}>
-            <span className={styles.sectionEyebrow}>STUDIO RESPONSE</span>
+            <span className={styles.sectionEyebrow}>{t('contactMePage.studioResponse')}</span>
             <Text className={styles.promiseText}>
               <Trans t={t} i18nKey="contactMePage.secondTitle" components={{1: <br />}} />
             </Text>
@@ -81,20 +81,20 @@ export const ContactMe: FC<{
             </div>
 
             <div className={styles.detailItem}>
-              <span className={styles.sectionEyebrow}>SOCIAL &amp; MESSENGERS</span>
+              <span className={styles.sectionEyebrow}>{t('contactMePage.socialAndMessengers')}</span>
               <SocialLinks color="editorial-ink" variant="editorial" />
             </div>
 
             <div className={styles.detailItem}>
-              <span className={styles.sectionEyebrow}>DESTINATION &amp; STUDIO</span>
-              <Text className={styles.locationText}>Warsaw · Europe · Worldwide</Text>
+              <span className={styles.sectionEyebrow}>{t('contactMePage.destinationAndStudio')}</span>
+              <Text className={styles.locationText}>{t('location.full')}</Text>
             </div>
           </div>
         </aside>
 
         <div className={styles.formPanel}>
           <div className={styles.formHeader}>
-            <span className={styles.sectionEyebrow}>01 · DIRECT INQUIRY</span>
+            <span className={styles.sectionEyebrow}>{t('contactMePage.directInquiry')}</span>
             <Title order={3} className={styles.formTitle}>
               {t('contactMePage.subTitle')}
             </Title>
