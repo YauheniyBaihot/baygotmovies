@@ -38,20 +38,17 @@ main {
     --app-block-height: 100vh;
     --app-block-min-height: 40rem;
     --app-block-max-height: 220vw;
-    --app-play-button-size: 6rem;
 
     @media (max-width: $mantine-breakpoint-xs) {
       --app-button-height: 2.375rem;
       --app-padding-x: 1rem;
       --app-padding-y: 1.25rem;
-      --app-play-button-size: 4.25rem;
     }
 
     @media (min-width: $mantine-breakpoint-xxl) {
       --app-button-height: 2.875rem;
       --app-padding-x: 6rem;
       --app-padding-y: 3rem;
-      --app-play-button-size: 7.5rem;
     }
   }
 

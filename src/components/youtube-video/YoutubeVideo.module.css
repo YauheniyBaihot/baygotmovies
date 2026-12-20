@@ -37,6 +37,38 @@
     0 0 0 0.5rem var(--mag-paper-elevated),
     0 0 0 calc(0.5rem + 1px) var(--mag-rule-strong);
 
+  &::after {
+    pointer-events: none;
+    content: '';
+
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    opacity: 0.72;
+    background: radial-gradient(ellipse at center, var(--mag-on-media-scrim-mid) 0%, var(--mag-on-media-vignette) 100%);
+
+    transition: opacity 320ms ease;
+  }
+
+  &:hover,
+  &:focus-within {
+    &::after {
+      opacity: 1;
+    }
+
+    .previewImage {
+      transform: scale(1.03);
+    }
+
+    .playBadge {
+      transform: translateY(-2px);
+      border-color: var(--mag-on-media-elevated);
+      color: var(--mag-button-hover-color);
+      background-color: var(--mag-play-hover-bg);
+    }
+  }
+
   iframe {
     position: absolute;
     z-index: 3;
@@ -53,31 +85,85 @@
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.playButton {
-  --ai-size: clamp(3.25rem, 16cqw, var(--app-play-button-size));
+.trigger {
+  cursor: pointer;
 
+  position: absolute;
   z-index: 2;
+  inset: 0;
 
-  padding: clamp(0.85rem, 3.2cqw, 1.35rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--mag-on-media-elevated);
+    outline-offset: -4px;
+  }
+}
+
+.playBadge {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.7rem 1.35rem;
   border: 1px solid var(--mag-play-border);
-  border-radius: 50%;
+  border-radius: 0;
+
+  font-family: var(--mantine-font-family);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--mag-on-media);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
 
   background-color: var(--mag-play-bg);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 
   transition:
-    transform 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 240ms ease,
-    border-color 240ms ease;
+    border-color 240ms ease,
+    color 240ms ease;
+}
 
-  &:hover {
-    transform: scale(1.06);
-    border-color: var(--mag-on-media-elevated);
-    background-color: var(--mag-play-hover-bg);
+.playIcon {
+  transform: translateX(1px);
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.playLabel {
+  margin-right: -0.22em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contentBox {
+    &:hover,
+    &:focus-within {
+      .previewImage,
+      .playBadge {
+        transform: none;
+      }
+    }
   }
 
-  svg {
-    width: 100%;
-    height: 100%;
+  .previewImage,
+  .playBadge {
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
   }
 }

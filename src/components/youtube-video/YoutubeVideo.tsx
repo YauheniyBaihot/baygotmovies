@@ -1,6 +1,5 @@
 'use client';
 
-import {ActionIcon} from '@mantine/core';
 import {useElementSize} from '@mantine/hooks';
 import {useT as useTranslation} from 'next-i18next/client';
 import Image from 'next/image';
@@ -78,9 +77,12 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
     <div className={styles.container} data-vertical={vertical} data-sole={sole}>
       <div ref={contentBoxRef} className={styles.contentBox}>
         <Image src={preview} fill alt={t('videosPlayer.filmPreview')} sizes={imageSizes} className={styles.previewImage} />
-        <ActionIcon className={styles.playButton} onClick={handleClick} variant="transparent" aria-label={t('videosPlayer.play')} color="transparent-white">
-          <PlayIcon />
-        </ActionIcon>
+        <button type="button" className={styles.trigger} onClick={handleClick} aria-label={t('videosPlayer.play')}>
+          <span className={styles.playBadge}>
+            <PlayIcon className={styles.playIcon} aria-hidden="true" />
+            <span className={styles.playLabel}>{t('videosPlayer.play')}</span>
+          </span>
+        </button>
         <div id={containerId}></div>
       </div>
     </div>
