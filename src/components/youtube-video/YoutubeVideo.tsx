@@ -6,6 +6,7 @@ import Image from 'next/image';
 import React, {ForwardRefRenderFunction, forwardRef, useEffect, useId, useImperativeHandle, useRef} from 'react';
 
 import PlayIcon from '@/icons/play.svg';
+import {loadYoutubeIframeApi} from '@/utils/youtube-api';
 
 import styles from './YoutubeVideo.module.css';
 
@@ -18,6 +19,9 @@ export type YoutubeVideoRef = {
 const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVideoProps> = ({id, preview, sole, vertical}, ref) => {
   const {t} = useTranslation();
   const playerRef = useRef<YT.Player | null>(null);
+  const isMountedRef = useRef(true);
+  const isLoadingRef = useRef(false);
+  const loadTokenRef = useRef(0);
   const containerId = useId();
   const {ref: contentBoxRef, width, height} = useElementSize();
 
@@ -28,7 +32,10 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
   }, [width, height]);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
+      loadTokenRef.current += 1;
       if (playerRef.current) {
         playerRef.current.destroy();
         playerRef.current = null;
@@ -40,8 +47,9 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
     ref,
     () => ({
       destroy: () => {
+        loadTokenRef.current += 1;
         if (playerRef.current) {
-          playerRef.current?.destroy();
+          playerRef.current.destroy();
           playerRef.current = null;
         }
       },
@@ -53,22 +61,35 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
     playerRef.current?.playVideo();
   };
 
-  const handleClick = () => {
-    if (playerRef.current || typeof YT === 'undefined' || typeof YT.Player !== 'function') {
+  const handleClick = async () => {
+    if (playerRef.current || isLoadingRef.current) {
       return;
     }
 
-    playerRef.current = new YT.Player(containerId, {
-      videoId: id,
-      playerVars: {
-        playsinline: 1,
-      },
-      width,
-      height,
-      events: {
-        onReady: onPlayerReady,
-      },
-    });
+    isLoadingRef.current = true;
+    const token = loadTokenRef.current;
+
+    try {
+      const YT = await loadYoutubeIframeApi();
+      if (!isMountedRef.current || playerRef.current || loadTokenRef.current !== token) {
+        return;
+      }
+
+      playerRef.current = new YT.Player(containerId, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: id,
+        playerVars: {
+          playsinline: 1,
+        },
+        width,
+        height,
+        events: {
+          onReady: onPlayerReady,
+        },
+      });
+    } finally {
+      isLoadingRef.current = false;
+    }
   };
 
   const imageSizes = vertical ? '(min-width: 62em) 24rem, 60vw' : !sole ? '(min-width: 92rem) 36rem, (min-width: 62em) 40vw, 92vw' : '(min-width: 92rem) 62rem, (min-width: 62em) 65vw, 92vw';

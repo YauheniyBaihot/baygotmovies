@@ -57,6 +57,9 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
           <Link href={`${prefix}/contact`} className={styles.link}>
             {t('contactMe')}
           </Link>
+          <Link href={`${prefix}/privacy`} className={styles.link}>
+            {t('privacyPolicy')}
+          </Link>
           <div className={styles.languageRow}>
             <span className={styles.languageLabel}>{t('footer.edition')}</span>
             <LanguageSwitcher className={styles.link} />

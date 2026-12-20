@@ -4,7 +4,6 @@ import '@mantine/core/styles.layer.css';
 import type {Metadata, Viewport} from 'next';
 import {generateI18nStaticParams, getResources, getT, initServerI18next} from 'next-i18next/server';
 import {notFound} from 'next/navigation';
-import Script from 'next/script';
 import {FC, PropsWithChildren} from 'react';
 
 import {Footer} from '@/components/footer/Footer';
@@ -35,16 +34,7 @@ const RootLayout: FC<RootLayoutProps> = async ({children, params}) => {
     <html lang={locale} className={`${editorialSerif.variable} ${editorialSans.variable}`} data-scroll-behavior="smooth" {...mantineHtmlProps}>
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
-        <Script src="https://www.youtube.com/iframe_api" strategy="lazyOnload" />
         <meta name="google-site-verification" content="8db7pIcROurhXgCLuJ0wr-0VtsrQS4OIH7o5X619CFg" />
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-KG4F22KL" strategy="afterInteractive" />
-        <Script id="google-tag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
       </head>
       <body>
         <Providers locale={locale} resources={resources}>

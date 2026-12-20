@@ -3,10 +3,12 @@
 import {Button, Stack, Text, TextInput, Textarea, Title} from '@mantine/core';
 import {hasLength, isEmail, useForm} from '@mantine/form';
 import {Trans, useT as useTranslation} from 'next-i18next/client';
+import Link from 'next/link';
 import {FC, useState} from 'react';
 
 import {EmailMe} from '@/components/email-me/EmailMe';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
+import {getLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './ContactMe.module.css';
 
@@ -19,7 +21,8 @@ export type ContactFormData = {
 export const ContactMe: FC<{
   onSubmit: (data: ContactFormData) => Promise<void>;
 }> = ({onSubmit}) => {
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
+  const prefix = getLocalePrefix(i18n.language);
   const [loading, setLoading] = useState<boolean>(false);
 
   const {onSubmit: formOnSubmit, getInputProps} = useForm<ContactFormData>({
@@ -112,6 +115,16 @@ export const ContactMe: FC<{
                   {t('contactMePage.submit')}
                 </Button>
               </div>
+
+              <Text className={styles.privacyNotice}>
+                <Trans
+                  t={t}
+                  i18nKey="contactMePage.privacyNotice"
+                  components={{
+                    1: <Link href={`${prefix}/privacy`} className={styles.privacyLink} />,
+                  }}
+                />
+              </Text>
             </Stack>
           </form>
         </div>

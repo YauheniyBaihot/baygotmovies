@@ -3,6 +3,7 @@
   "intlDate": "{{date, datetime}}",
   "contactMe": "Kontakt",
   "aboutMe": "O mnie",
+  "privacyPolicy": "Polityka prywatności",
   "seeMoreVideos": "Zobacz więcej filmów",
   "prev": "poprz.",
   "next": "nast.",
@@ -88,7 +89,44 @@
     "studioResponse": "Odpowiedź Studia",
     "socialAndMessengers": "Media i Komunikatory",
     "destinationAndStudio": "Lokalizacja i Studio",
-    "directInquiry": "01 · Bezpośrednie Zapytanie"
+    "directInquiry": "01 · Bezpośrednie Zapytanie",
+    "privacyNotice": "Wysyłając formularz, potwierdzasz zapoznanie się z zasadami przetwarzania danych opisanymi w <1>Polityce prywatności</1>."
+  },
+  "privacyPolicyPage": {
+    "kickerLegal": "Informacje prawne",
+    "kickerGdpr": "RODO",
+    "meta": "Art. 13 RODO · Privacy-First",
+    "title": "Polityka prywatności",
+    "intro": "Twoja prywatność jest dla mnie ważna. To portfolio działa bez narzędzi analitycznych i plików cookie reklamowych, przetwarzając wyłącznie dane niezbędne do prezentacji filmów i odpowiedzi na zapytania ślubne.",
+    "sections": {
+      "controller": {
+        "number": "01",
+        "title": "Administrator danych",
+        "body": "Administratorem Twoich danych osobowych jest Alena Baygot · Baygotmovies z siedzibą w Warszawie, Polska. W sprawach związanych z ochroną danych osobowych prosimy o kontakt pod adresem <1>baygotmovies@gmail.com</1>."
+      },
+      "contactForm": {
+        "number": "02",
+        "title": "Dane z formularza kontaktowego",
+        "body": "Gdy wysyłasz zapytanie przez formularz kontaktowy, przetwarzamy Twoje imię, adres e-mail oraz treść wiadomości wyłącznie w celu udzielenia odpowiedzi i przygotowania oferty filmu ślubnego (art. 6 ust. 1 lit. b oraz lit. f RODO). Dane nie są sprzedawane ani udostępniane w celach marketingowych i są przechowywane jedynie przez czas niezbędny do obsługi zapytania oraz ewentualnej współpracy."
+      },
+      "cookies": {
+        "number": "03",
+        "title": "Pliki cookie",
+        "body": "Strona wykorzystuje wyłącznie jeden ściśle niezbędny plik cookie (i18next), służący do zapamiętania wybranej wersji językowej (polskiej lub angielskiej). Nie stosujemy plików cookie analitycznych, pikseli śledzących ani reklamowych."
+      },
+      "videoPlayback": {
+        "number": "04",
+        "title": "Osadzone odtwarzanie wideo",
+        "body": "Filmy ślubne są hostowane w serwisie YouTube i osadzane w trybie zwiększonej prywatności (youtube-nocookie.com). Podczas przeglądania strony nie są nawiązywane żadne połączenia z YouTube — odtwarzacz ładuje się dopiero po kliknięciu przycisku Odtwórz."
+      },
+      "rights": {
+        "number": "05",
+        "title": "Twoje prawa wynikające z RODO",
+        "body": "Na mocy RODO przysługuje Ci prawo dostępu do swoich danych osobowych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz wniesienia sprzeciwu wobec przetwarzania. Masz również prawo wnieść skargę do organu nadzorczego — Prezesa Urzędu Ochrony Danych Osobowych (UODO). Aby skorzystać ze swoich praw, napisz na adres <1>baygotmovies@gmail.com</1>."
+      }
+    },
+    "ctaKicker": "Pytania i Wnioski",
+    "returnToPortfolio": "Powrót do Portfolio"
   },
   "thankYou": {
     "title": "Dziękuję!<1 /> Wkrótce się z Wami skontaktuję.",

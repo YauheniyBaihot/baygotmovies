@@ -3,6 +3,7 @@
   "intlDate": "{{date, datetime}}",
   "contactMe": "Contact me",
   "aboutMe": "About me",
+  "privacyPolicy": "Privacy Policy",
   "seeMoreVideos": "See more videos",
   "prev": "prev",
   "next": "next",
@@ -86,7 +87,44 @@
     "studioResponse": "Studio Response",
     "socialAndMessengers": "Social & Messengers",
     "destinationAndStudio": "Destination & Studio",
-    "directInquiry": "01 · Direct Inquiry"
+    "directInquiry": "01 · Direct Inquiry",
+    "privacyNotice": "By submitting this form, you agree to the processing of your inquiry details as described in our <1>Privacy Policy</1>."
+  },
+  "privacyPolicyPage": {
+    "kickerLegal": "Legal",
+    "kickerGdpr": "GDPR",
+    "meta": "Art. 13 GDPR · Privacy-First",
+    "title": "Privacy Policy",
+    "intro": "Your privacy matters. This portfolio operates without analytics trackers or advertising cookies, collecting only what is strictly necessary to present films and respond to your wedding inquiries.",
+    "sections": {
+      "controller": {
+        "number": "01",
+        "title": "Data Controller",
+        "body": "The controller of your personal data is Alena Baygot · Baygotmovies, based in Warsaw, Poland. For any privacy-related questions or requests, please write to <1>baygotmovies@gmail.com</1>."
+      },
+      "contactForm": {
+        "number": "02",
+        "title": "Contact Form Data",
+        "body": "When you submit an inquiry via the contact form, we collect your name, email address, and message solely to reply to your wedding film inquiry and prepare an offer (Art. 6(1)(b) and Art. 6(1)(f) GDPR). Your data is never sold or shared for marketing and is retained only for as long as necessary to handle your inquiry and any resulting collaboration."
+      },
+      "cookies": {
+        "number": "03",
+        "title": "Cookies",
+        "body": "This website uses only a single strictly necessary cookie (i18next) to remember your chosen language preference (English or Polish). We do not use analytics, tracking pixels, or advertising cookies."
+      },
+      "videoPlayback": {
+        "number": "04",
+        "title": "Embedded Video Playback",
+        "body": "Wedding films are hosted on YouTube and embedded using YouTube's privacy-enhanced mode (youtube-nocookie.com). No connection to YouTube is made when you browse this site — the player loads only after you explicitly click Play on a film."
+      },
+      "rights": {
+        "number": "05",
+        "title": "Your GDPR Rights",
+        "body": "Under the GDPR, you have the right to access your personal data, request its rectification or erasure, restrict its processing, or object to processing. You also have the right to lodge a complaint with the Polish supervisory authority (Prezes Urzędu Ochrony Danych Osobowych — UODO). To exercise any of these rights, contact <1>baygotmovies@gmail.com</1>."
+      }
+    },
+    "ctaKicker": "Questions & Requests",
+    "returnToPortfolio": "Return to Portfolio"
   },
   "thankYou": {
     "title": "Thank you!<1 /> I will contact you very soon.",

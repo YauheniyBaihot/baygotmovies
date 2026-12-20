@@ -189,3 +189,26 @@
     min-width: 0;
   }
 }
+
+.privacyNotice {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--mag-ink-muted);
+}
+
+.privacyLink {
+  padding-bottom: 0.0625rem;
+  border-bottom: 1px solid var(--mag-rule-strong);
+
+  color: var(--mag-ink-soft);
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+
+  &:hover {
+    border-color: var(--mag-accent);
+    color: var(--mag-accent);
+  }
+}
