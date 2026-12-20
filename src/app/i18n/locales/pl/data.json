@@ -1,0 +1,185 @@
+{
+  "weddings": {
+    "name": "Śluby",
+    "title": "Zatrzymuję w kadrze uśmiechy, łzy wzruszenia i głęboką miłość Waszą oraz Waszych bliskich.",
+    "subTitle": "Abyście mogli przeżywać te bezcenne chwile wciąż na nowo.",
+    "button": "Obejrzyj filmy ślubne",
+    "works": {
+      "bubriskoDvaras": {
+        "name": "Burbiškio dvaras",
+        "title": "Miłość zrodzona w dzieciństwie jest jak drzewo — im dłużej rośnie, tym silniejsze ma korzenie."
+      },
+      "funnyWedding": {
+        "name": "Cóż za radosny ślub!",
+        "title": "Wyjątkowy lipcowy ślub w plenerze, pełen niesamowitej zabawy i gorących rytmów bachaty."
+      },
+      "rockNPink": {
+        "name": "Rock 'n' Pink",
+        "title": "Ślubna opowieść młodej pary celebrującej ten dzień w swoim niepowtarzalnym stylu."
+      },
+      "blueEyedAngel": {
+        "name": "Niebieskooki Anioł",
+        "title": "Ten film ma dla mnie ogromną wartość i głębokie znaczenie, ponieważ stworzyłam go dla mojej ukochanej siostry."
+      },
+      "gorgeousNewlyweds": {
+        "name": "Olśniewająca Para Młoda",
+        "title": "Bębny, olśniewająca para młoda, eleganckie tańce i zachwycająca muzyka."
+      },
+      "fairytale": {
+        "name": "Bajka, na którą czekała",
+        "title": "Przez lata wyobrażała sobie ten dzień, wierząc, że gdzieś na świecie istnieje miłość dość piękna, by spełnić to marzenie: lśniący samochód, subtelna korona i wysoki książę o promiennym uśmiechu u jej boku. Pragnęła, by wszystko wyglądało jak z bajki."
+      },
+      "loveLaughParty": {
+        "name": "Miłość, Śmiech, Zabawa",
+        "title": "Huczne, radosne wesele z rodziną i przyjaciółmi, pełne śmiechu, tańca i niespodzianek. Upalny lipcowy dzień na Litwie, który zamienia się w długą, niezapomnianą letnią noc pełną miłości i energii."
+      },
+      "eurovisionVibes": {
+        "name": "Klimat Eurowizji",
+        "title": "Dziś wieczorem zdecydowanie czuć tu wyjątkowy, europejski klimat. Mówimy w dwóch językach, są z nami goście z różnych stron świata, a jakimś cudem dołączyli nawet Australijczycy."
+      }
+    },
+    "moments": {
+      "blueEyedAngel": {
+        "name": "Niebieskooki Anioł"
+      },
+      "cherryManor": {
+        "name": "Cóż za radosny ślub!"
+      },
+      "dvaras": {
+        "name": "Burbiškio dvaras"
+      },
+      "eurovision": {
+        "name": "Klimat Eurowizji"
+      },
+      "fairytale": {
+        "name": "Bajka, na którą czekała"
+      },
+      "loveparty": {
+        "name": "Miłość, Śmiech, Zabawa"
+      },
+      "newlyweds": {
+        "name": "Olśniewająca Para Młoda"
+      },
+      "rockNPink": {
+        "name": "Rock 'n' Pink"
+      }
+    }
+  },
+  "loveStory": {
+    "name": "Love Story",
+    "title": "Możecie podzielić się tym wzruszającym filmem z gośćmi podczas wesela, aby opowiedzieć im Waszą historię.",
+    "subTitle": "Osobnego dnia nagramy rozmowę o tym, jak się poznaliście, o zaręczynach i pierwszej randce — przeplataną ujęciami, na których oddajecie się pasjom, spacerujecie po mieście lub odpoczywacie nad morzem.",
+    "button": "Obejrzyj pełne filmy",
+    "works": {
+      "katyaAndRitis": {
+        "name": "Katya i Ritis",
+        "title": "Kabriolet, pusta plaża i tylko oni dwoje."
+      },
+      "edvinAndCosmina": {
+        "name": "Edvin i Cosmina",
+        "title": "Historia o tym, jak chłopak z Litwy i dziewczyna z Wielkiej Brytanii poznali się w Hiszpanii."
+      }
+    },
+    "moments": {
+      "aciuaTau": {
+        "name": "Ačiū tau"
+      },
+      "katyaAndRitis": {
+        "name": "Katya i Ritis"
+      }
+    }
+  },
+  "ceremonies": {
+    "name": "Ceremonie",
+    "title": "Zobacz najpiękniejsze momenty ceremonii w kościele lub katedrze.",
+    "button": "Obejrzyj pełne filmy",
+    "works": {
+      "katyaAndRitis": {
+        "name": "Ceremonia prawosławna",
+        "title": "Ceremonia zaślubin w cerkwi św. Mikołaja."
+      },
+      "miroslavAndVioleta": {
+        "name": "Ceremonia katolicka",
+        "title": "Ceremonia zaślubin w kościele w Oniksztach."
+      }
+    },
+    "moments": {
+      "miroslavAndVioleta": {
+        "name": "Ceremonia katolicka"
+      },
+      "katyaAndRitis": {
+        "name": "Ceremonia prawosławna"
+      }
+    }
+  },
+  "santorini": {
+    "name": "Santorini",
+    "button": "Obejrzyj pełne filmy",
+    "works": {
+      "proposal": {
+        "name": "Zaręczyny",
+        "title": "Podziwiają zachód słońca podczas romantycznej kolacji na Santorini, gdy nagle pada niespodziewane pytanie. Chwilę później dzwonią do bliskich na drugim końcu świata, by podzielić się radosną nowiną."
+      },
+      "goldenWedding": {
+        "name": "Złote Gody",
+        "title": "Zawsze marzyła o ślubie na Santorini. Dziś wreszcie tu są, by świętować 50. rocznicę w gronie córki i przyjaciół z dzieciństwa — w dniu, w którym spełnia się najskrytsze marzenie."
+      },
+      "musicClip": {
+        "name": "Teledysk",
+        "title": "Napisała piosenkę na letnie wieczory, a ja nakręciłam do niej teledysk w najpiękniejszych zakątkach Santorini."
+      },
+      "donkeyExperience": {
+        "name": "Osiołki z Santorini",
+        "title": "Artystyczna impresja filmowa z udziałem słynnych osiołków z Santorini."
+      },
+      "wedding": {
+        "name": "Ślub",
+        "title": "Przyjechali z Łotwy, by złożyć sobie przysięgę w otoczeniu swoich dzieci i podziwiać najsłynniejszy zachód słońca na świecie."
+      }
+    },
+    "moments": {
+      "drone": {
+        "name": "Santorini z Drona"
+      },
+      "musicClip": {
+        "name": "Teledysk"
+      },
+      "proposal": {
+        "name": "Zaręczyny"
+      },
+      "wedding": {
+        "name": "Ślub"
+      }
+    }
+  },
+  "otherWorks": {
+    "name": "Inne realizacje",
+    "button": "Obejrzyj pełne filmy",
+    "works": {
+      "corporateParty": {
+        "name": "Przyjęcie firmowe",
+        "title": "Przednoworoczne przyjęcie firmy BURGA.",
+        "dateTitle": "Burga"
+      },
+      "event": {
+        "name": "Wydarzenie",
+        "title": "Joga na deskach SUP filmowana z drona dla YOGAKVETKA.",
+        "dateTitle": "Joga"
+      },
+      "christening": {
+        "name": "Chrzest Anelii",
+        "dateTitle": "Chrzest"
+      }
+    },
+    "moments": {
+      "corporateParty": {
+        "name": "Przyjęcie firmowe",
+        "title": "Burga"
+      },
+      "event": {
+        "name": "Wydarzenie",
+        "title": "Joga"
+      }
+    }
+  }
+}

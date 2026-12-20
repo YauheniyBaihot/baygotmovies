@@ -6,11 +6,12 @@ import {FC} from 'react';
 
 import {ContactFormData, ContactMe} from '@/components/contact-me/ContactMe';
 import {Header} from '@/components/header/Header';
+import {getLocalePrefix} from '@/utils/locale-utils';
 
 const Contact: FC = () => {
   const router = useRouter();
   const {i18n} = useT();
-  const locale = i18n.language || 'en';
+  const prefix = getLocalePrefix(i18n.language);
 
   const handleSubmit = async (data: ContactFormData) => {
     await fetch('/api/submit-contact-form', {
@@ -18,7 +19,7 @@ const Contact: FC = () => {
       body: JSON.stringify(data),
       headers: {'Content-Type': 'application/json'},
     });
-    router.push(locale === 'en' ? '/thanks' : `/${locale}/thanks`);
+    router.push(`${prefix}/thanks`);
   };
 
   return (

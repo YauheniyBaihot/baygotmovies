@@ -1,0 +1,93 @@
+{
+  "siteName": "Baygotmovies",
+  "intlDate": "{{date, datetime}}",
+  "contactMe": "Kontakt",
+  "aboutMe": "O mnie",
+  "seeMoreVideos": "Zobacz więcej filmów",
+  "prev": "poprz.",
+  "next": "nast.",
+  "hideVideos": "Ukryj",
+  "contacts": "Kontakt",
+  "location": {
+    "warsaw": "Warszawa",
+    "worldwide": "Cały świat",
+    "full": "Warszawa · Europa · Cały świat"
+  },
+  "header": {
+    "title": "Wzruszający film ślubny<1 />o Was i Waszych bliskich",
+    "menu": "Menu",
+    "home": "Strona główna",
+    "primaryNav": "Nawigacja główna",
+    "scrollToFilms": "Przewiń do filmów",
+    "issueNumber": "Wydanie nr {{number}}",
+    "subtitle": "Kino Ślubne"
+  },
+  "footer": {
+    "colophonEyebrow": "Kolofon · Wydanie {{number}}",
+    "colophonNote": "Autorskie filmy ślubne i edytorialowe Aleny Baygot. Uchwycone z niewymuszoną szczerością w całej Europie i na świecie.",
+    "index": "Spis",
+    "editorial": "Edytorial",
+    "edition": "Edycja",
+    "copyright": "© {{year}} Baygotmovies · Alena Baygot",
+    "backToTop": "Powrót na górę"
+  },
+  "chapter": {
+    "label": "Rozdział {{number}}",
+    "curatedMoments": "Wybrane Kadry",
+    "featureArchive": "Archiwum Filmów",
+    "filmsCount_one": "{{formattedCount}} film",
+    "filmsCount_few": "{{formattedCount}} filmy",
+    "filmsCount_many": "{{formattedCount}} filmów",
+    "filmsCount_other": "{{formattedCount}} filmów"
+  },
+  "videoBlock": {
+    "editorialNote": "Nota Redakcyjna"
+  },
+  "videoTitle": {
+    "figure": "Kadr {{number}}"
+  },
+  "videosPlayer": {
+    "featureScreening": "Pokaz Główny",
+    "reelCounter": "Rolka {{current}} / {{total}}",
+    "filmPreview": "Podgląd filmu",
+    "play": "Odtwórz"
+  },
+  "aboutMePage": {
+    "title": "Każda historia i każda para są dla mnie wyjątkowe — staram się to oddać w każdym filmie ślubnym poprzez przemyślany dobór muzyki i rytm opowieści.",
+    "main": "<1>Cześć, jestem Alena.</1><1>Jestem filmowcem ślubnym i dążę do tego, by uchwycić znacznie więcej niż tylko wyreżyserowane ujęcia z historii miłosnej.</1><1>W moich filmach nie znajdziecie długich, zwolnionych ujęć sukni ślubnej czy obrączek ani staromodnych, pozowanych scen. Zamiast tego zobaczycie pięknie opowiedzianą historię tego dnia, pełną autentycznych chwil i czasu spędzonego z Waszymi bliskimi.</1>",
+    "kicker": "Twórczyni",
+    "profile": "Profil",
+    "portraitAlt": "Portret Aleny Baygot",
+    "portraitCaption": "Kadr 01 — Alena Baygot",
+    "portraitRole": "Filmowiec Ślubny",
+    "ctaKicker": "Zapytania i Dostępność",
+    "exploreFilms": "Odkryj Filmy"
+  },
+  "contactMePage": {
+    "title": "Jeśli bliskie jest Wam moje podejście i moje filmy, <1 /> z radością Was poznam!",
+    "subTitle": "Napisz do mnie",
+    "name": "Imię",
+    "email": "E-mail",
+    "message": "Wiadomość",
+    "requiredFields": "*pola wymagane",
+    "submit": "Wyślij",
+    "secondTitle": "Odpowiem w ciągu 24 godzin <1 /> i prześlę moją ofertę",
+    "nameValidationMessage": "Proszę podać swoje imię.",
+    "emailValidationMessage": "Proszę podać prawidłowy adres e-mail.",
+    "messageValidationMessage": "Wiadomość jest za długa.",
+    "kickerInquiries": "Zapytania",
+    "kickerBooking": "Rezerwacje",
+    "dossierMeta": "Dossier Studia · Odpowiedź w 24h",
+    "studioResponse": "Odpowiedź Studia",
+    "socialAndMessengers": "Media i Komunikatory",
+    "destinationAndStudio": "Lokalizacja i Studio",
+    "directInquiry": "01 · Bezpośrednie Zapytanie"
+  },
+  "thankYou": {
+    "title": "Dziękuję!<1 /> Wkrótce się z Wami skontaktuję.",
+    "secondTitle": "Z niecierpliwością czekam na wiadomość i poznanie historii Waszego nadchodzącego ślubu. <1 /> Odezwę się w ciągu 24 godzin. <1 /> Jeśli nie otrzymacie odpowiedzi w ciągu kilku dni, sprawdźcie proszę folder spam.",
+    "confirmation": "Potwierdzenie",
+    "received": "Otrzymano",
+    "returnToPortfolio": "Powrót do Portfolio"
+  }
+}

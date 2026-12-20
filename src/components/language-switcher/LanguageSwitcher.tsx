@@ -8,6 +8,7 @@ import {usePathname} from 'next/navigation';
 import {FC} from 'react';
 
 import i18nConfig from '@/i18n.config';
+import {stripLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './LanguageSwitcher.module.css';
 
@@ -27,14 +28,8 @@ export const LanguageSwitcher: FC<{asButton?: boolean; className?: string}> = ({
 
   const targetLocale = locales.find(l => l !== currentLocale) ?? i18nConfig.fallbackLng;
 
-  let targetHref = pathname;
-  if (targetLocale === i18nConfig.fallbackLng) {
-    targetHref = pathname.replace(/^\/lt(?=\/|$)/, '') || '/';
-  } else {
-    if (!pathname.startsWith(`/${targetLocale}`)) {
-      targetHref = `/${targetLocale}${pathname === '/' ? '' : pathname}`;
-    }
-  }
+  const normalizedPath = stripLocalePrefix(pathname);
+  const targetHref = targetLocale === i18nConfig.fallbackLng ? normalizedPath : `/${targetLocale}${normalizedPath === '/' ? '' : normalizedPath}`;
 
   const handleClick = () => {
     document.cookie = `i18next=${targetLocale};path=/;max-age=31536000;SameSite=Lax`;
