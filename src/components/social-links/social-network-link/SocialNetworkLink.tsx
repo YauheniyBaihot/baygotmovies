@@ -46,6 +46,7 @@ export function SocialNetworkLink(props: SocialNetworkLinkProps) {
       component={Link}
       href={path}
       target="_blank"
+      rel="noopener noreferrer"
       color={color}
       className={clsx(styles.icon, sizeVariant === 'masthead' && styles.masthead, sizeVariant === 'editorial' && styles.editorial)}
     >

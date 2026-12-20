@@ -11,7 +11,7 @@ const availableHeights = [2160, 1080, 540, 270, 135];
 // Must match DEFAULT_DEVICE_SIZES in image-generator.ts
 const availablePosterWidths = [640, 750, 828, 1080, 1200, 1920, 2048, 3840];
 
-const videosSrcPrefix = "https://d2lbltjxdb58wg.cloudfront.net/version2/";
+const videosSrcPrefix = 'https://d2lbltjxdb58wg.cloudfront.net/version2/';
 
 const closestHeight = (height: number) => {
   let index = 1;

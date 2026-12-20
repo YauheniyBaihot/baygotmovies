@@ -15,6 +15,10 @@
 }
 
 .title {
+  display: block;
+
+  font-family: var(--mantine-font-family-headings);
+  font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.16em;

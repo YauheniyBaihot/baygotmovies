@@ -30,13 +30,7 @@
   z-index: 1;
   inset: 0;
 
-  background: linear-gradient(
-    180deg,
-    var(--mag-on-media-scrim-mid) 0%,
-    transparent 12%,
-    transparent 64%,
-    var(--mag-on-media-scrim-bottom) 100%
-  );
+  background: linear-gradient(180deg, var(--mag-on-media-scrim-mid) 0%, transparent 12%, transparent 64%, var(--mag-on-media-scrim-bottom) 100%);
 }
 
 .overlay {

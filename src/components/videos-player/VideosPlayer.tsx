@@ -5,7 +5,7 @@ import {AccordionChevron, Button, Collapse, Group, Text} from '@mantine/core';
 import {EmblaCarouselType} from 'embla-carousel';
 import {ParseKeys} from 'i18next';
 import {useT as useTranslation} from 'next-i18next/client';
-import React, {FC, useMemo, useRef, useState} from 'react';
+import React, {FC, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
 import {VideosPlayerSlide, VideosPlayerSlidePropsRef} from '@/components/videos-player/videos-player-slide/VideosPlayerSlide';
 import {VideoWork} from '@/models/site-block';
@@ -36,13 +36,27 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
     return mapRef.current;
   };
 
-  const destroy = () => {
+  const destroy = useCallback(() => {
     if (mapRef.current) {
       mapRef.current.forEach(r => {
         r.destroy();
       });
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!opened) {
+      destroy();
+    }
+  }, [opened, destroy]);
+
+  useEffect(() => {
+    return () => {
+      destroy();
+    };
+  }, [destroy]);
+
+  const hasMultipleVideos = videos.length > 1;
 
   const handleClose = () => {
     onClose();
@@ -124,18 +138,18 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
               draggable={false}
               getEmblaApi={setEmbla}
               height="100%"
-              style={{overflow: 'hidden'}}
               slideGap={0}
+              withControls={hasMultipleVideos}
               onSlideChange={onSlideChange}
               classNames={{
                 root: styles.carouselRoot,
                 control: styles.carouselControl,
                 controls: styles.carouselControls,
               }}
-              nextControlIcon={<AccordionChevron style={{transform: 'rotate(-90deg)'}} size="1.5rem" />}
-              previousControlIcon={<AccordionChevron style={{transform: 'rotate(90deg)'}} size="1.5rem" />}
+              nextControlIcon={<AccordionChevron className={styles.nextControlIcon} size="1.5rem" />}
+              previousControlIcon={<AccordionChevron className={styles.previousControlIcon} size="1.5rem" />}
               emblaOptions={{
-                loop: true,
+                loop: hasMultipleVideos,
               }}
             >
               {slides}
@@ -151,15 +165,17 @@ export const VideosPlayer: FC<VideosPlayerProps> = ({videos, opened, hideCloseBu
               )}
             </div>
 
-            <Group gap="xs" className={styles.navButtons}>
-              <Button variant="transparent" className={styles.navButton} onClick={handlePrev}>
-                &larr; {t('prev')}
-              </Button>
-              <Text className={styles.navDivider}>/</Text>
-              <Button variant="transparent" className={styles.navButton} onClick={handleNext}>
-                {t('next')} &rarr;
-              </Button>
-            </Group>
+            {hasMultipleVideos && (
+              <Group gap="xs" className={styles.navButtons}>
+                <Button variant="transparent" className={styles.navButton} onClick={handlePrev}>
+                  &larr; {t('prev')}
+                </Button>
+                <Text className={styles.navDivider}>/</Text>
+                <Button variant="transparent" className={styles.navButton} onClick={handleNext}>
+                  {t('next')} &rarr;
+                </Button>
+              </Group>
+            )}
           </Group>
         </div>
       </div>

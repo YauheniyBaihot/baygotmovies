@@ -5,7 +5,7 @@ import {useDisclosure} from '@mantine/hooks';
 import {useT as useTranslation} from 'next-i18next/client';
 import {FC, useMemo} from 'react';
 
-import {VideoBlock} from '@/components/video-block/VideoBlock';
+import {VideoBlock, getVisibleCaptionCount} from '@/components/video-block/VideoBlock';
 import {VideosPlayer} from '@/components/videos-player/VideosPlayer';
 import {SiteBlock} from '@/models/site-block';
 
@@ -38,30 +38,26 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
     if (data.length === 0) return null;
 
     return BLOCK_CONFIG[data.length - 1].map(val => {
-      const startIndex = acc;
       const portion = data.slice(acc, acc + val);
       acc += val;
-      return {portion, startIndex};
+      return portion;
     });
   }, [moments]);
 
   const blocks = useMemo(() => {
     if (momentsMemo === null) return null;
 
-    return momentsMemo.map(({portion, startIndex}, index) => {
-      const isTitleBlock = (momentsMemo.length === 1 || index === 1) && subTitleKey && titleKey;
+    let visibleFigureOffset = 0;
+
+    return momentsMemo.map((portion, index) => {
+      const isTitleBlock = Boolean((momentsMemo.length === 1 || index === 1) && subTitleKey && titleKey);
+      const currentOffset = visibleFigureOffset;
+      visibleFigureOffset += getVisibleCaptionCount(portion.length, isTitleBlock);
 
       return isTitleBlock ? (
-        <VideoBlock
-          className={styles.videoBlock}
-          key={index}
-          moments={portion}
-          figureOffset={startIndex}
-          titleKey={titleKey}
-          subTitleKey={subTitleKey}
-        />
+        <VideoBlock className={styles.videoBlock} key={index} moments={portion} figureOffset={currentOffset} titleKey={titleKey} subTitleKey={subTitleKey} />
       ) : (
-        <VideoBlock className={styles.videoBlock} key={index} moments={portion} figureOffset={startIndex} />
+        <VideoBlock className={styles.videoBlock} key={index} moments={portion} figureOffset={currentOffset} />
       );
     });
   }, [subTitleKey, titleKey, momentsMemo]);
@@ -74,9 +70,7 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
             <span className={styles.chapterNumeral}>{chapterNumber}</span>
             <div className={styles.chapterMetaStack}>
               <span className={styles.chapterEyebrow}>{t('common:chapter.label', {number: chapterNumber})}</span>
-              <span className={styles.chapterSubLabel}>
-                {moments.length > 0 ? t('common:chapter.curatedMoments') : t('common:chapter.featureArchive')}
-              </span>
+              <span className={styles.chapterSubLabel}>{moments.length > 0 ? t('common:chapter.curatedMoments') : t('common:chapter.featureArchive')}</span>
             </div>
           </div>
 
@@ -107,14 +101,7 @@ export const MainPageBlock: FC<VideosBlockProps> = ({block, chapterIndex = 0}) =
         )}
       </div>
 
-      <VideosPlayer
-        blockNameKey={nameKey}
-        chapterNumber={chapterNumber}
-        onClose={togglePlayer}
-        opened={alwaysExpanded || playerOpened}
-        videos={works}
-        hideCloseButton={alwaysExpanded}
-      />
+      <VideosPlayer blockNameKey={nameKey} chapterNumber={chapterNumber} onClose={togglePlayer} opened={alwaysExpanded || playerOpened} videos={works} hideCloseButton={alwaysExpanded} />
     </section>
   );
 };

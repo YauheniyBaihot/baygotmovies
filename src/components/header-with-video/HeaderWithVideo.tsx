@@ -12,6 +12,7 @@ import {NavigationMenu} from '@/components/navigation-menu/NavigationMenu';
 import {SiteLogo} from '@/components/site-logo/SiteLogo';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
 import {NavigationSection} from '@/models/site-block';
+import {getLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './HeaderWithVideo.module.css';
 
@@ -68,7 +69,7 @@ const mainVideoSource = 'main-video';
 
 export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
   const {t, i18n} = useTranslation(['common', 'data']);
-  const prefix = i18n.language === 'lt' ? '/lt' : '';
+  const prefix = getLocalePrefix(i18n.language);
   const videoRef = useRef<HTMLVideoElement>(null);
   const {ref: elementSizeRef, height, width} = useElementSize();
   // Load and play when at least 5% of the video is visible
@@ -102,17 +103,7 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
   return useMemo(() => {
     return (
       <header ref={mergedRef} className={styles.header}>
-        <video
-          ref={videoRef}
-          className={styles.backgroundVideo}
-          src={videoSrc}
-          poster={posterSrc}
-          playsInline
-          muted
-          preload="auto"
-          loop
-          autoPlay
-        />
+        <video ref={videoRef} className={styles.backgroundVideo} src={videoSrc} poster={posterSrc} playsInline muted preload="auto" loop autoPlay />
         <div className={styles.scrim} aria-hidden="true" />
 
         <div className={styles.overlay}>
@@ -156,11 +147,7 @@ export const HeaderWithVideo: FC<HeaderProps> = ({sections}) => {
                 <span>{t('location.worldwide')}</span>
               </p>
 
-              <Link
-                href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`}
-                className={styles.scrollIndicator}
-                aria-label={t('header.scrollToFilms')}
-              >
+              <Link href={`${prefix}/#${sections[0]?.path ?? 'weddings'}`} className={styles.scrollIndicator} aria-label={t('header.scrollToFilms')}>
                 <span className={styles.scrollHairline} aria-hidden="true" />
                 <span className={styles.scrollArrow} aria-hidden="true">
                   ↓

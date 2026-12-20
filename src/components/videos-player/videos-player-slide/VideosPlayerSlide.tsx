@@ -26,10 +26,7 @@ export type VideosPlayerSlidePropsRef = {
   destroy: () => void;
 };
 
-const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlidePropsRef, VideosPlayerSlideProps> = (
-  {nameKey, titleKey, date, dateTitle, youtubeIds, blockNameKey, slideIndex, totalSlides},
-  ref
-) => {
+const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlidePropsRef, VideosPlayerSlideProps> = ({nameKey, titleKey, date, dateTitle, youtubeIds, blockNameKey, slideIndex, totalSlides}, ref) => {
   const {t} = useTranslation(['data', 'common']);
   const mapRef = useRef<Map<string, YoutubeVideoRef> | null>(null);
 
@@ -77,41 +74,41 @@ const VideosPlayerSlideInternal: ForwardRefRenderFunction<VideosPlayerSlideProps
     <CarouselSlide key={nameKey} className={styles.slide}>
       <div className={styles.container}>
         <div className={styles.titleContainer}>
-        <Text truncate className={styles.titleDate}>
-          {date &&
-            t('common:intlDate', {
-              date: new Date(date.year, date.month),
-              formatParams: {
-                date: {month: 'long', year: 'numeric'},
-              },
-            })}
-          {dateTitle && t(dateTitle)}
-        </Text>
+          <Text truncate className={styles.titleDate}>
+            {date &&
+              t('common:intlDate', {
+                date: new Date(date.year, date.month),
+                formatParams: {
+                  date: {month: 'long', year: 'numeric'},
+                },
+              })}
+            {dateTitle && t(dateTitle)}
+          </Text>
 
-        <div className={styles.titleMain}>
-          <Title order={3} lineClamp={1} className={styles.filmTitle}>
-            {t(nameKey)}
-          </Title>
-          {titleKey && (
-            <Text lineClamp={2} className={styles.filmSynopsis}>
-              {t(titleKey)}
-            </Text>
-          )}
+          <div className={styles.titleMain}>
+            <Title order={3} lineClamp={1} className={styles.filmTitle}>
+              {t(nameKey)}
+            </Title>
+            {titleKey && (
+              <Text lineClamp={2} className={styles.filmSynopsis}>
+                {t(titleKey)}
+              </Text>
+            )}
+          </div>
+
+          <div className={styles.titleSub}>
+            <span className={styles.sectionLabel}>{t(blockNameKey)}</span>
+            <span className={styles.folioCount}>
+              <strong>{String(slideIndex + 1).padStart(2, '0')}</strong> / {String(totalSlides).padStart(2, '0')}
+            </span>
+          </div>
         </div>
 
-        <div className={styles.titleSub}>
-          <span className={styles.sectionLabel}>{t(blockNameKey)}</span>
-          <span className={styles.folioCount}>
-            <strong>{String(slideIndex + 1).padStart(2, '0')}</strong> / {String(totalSlides).padStart(2, '0')}
-          </span>
+        <div className={styles.box}>
+          <div className={styles.videosContainer} data-count={youtubeIds.length}>
+            {youtubeVideos}
+          </div>
         </div>
-      </div>
-
-      <div className={styles.box}>
-        <div className={styles.videosContainer} data-count={youtubeIds.length}>
-          {youtubeVideos}
-        </div>
-      </div>
       </div>
     </CarouselSlide>
   );

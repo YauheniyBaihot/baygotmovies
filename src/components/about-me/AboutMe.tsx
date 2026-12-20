@@ -6,12 +6,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import {ContactMeButton} from '@/components/contact-me-button/ContactMeButton';
+import {getLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './AboutMe.module.css';
 
 export function AboutMe() {
   const {t, i18n} = useTranslation();
-  const prefix = i18n.language === 'lt' ? '/lt' : '';
+  const prefix = getLocalePrefix(i18n.language);
 
   return (
     <article className={styles.page}>
@@ -36,14 +37,7 @@ export function AboutMe() {
         <figure className={styles.portraitCol}>
           <div className={styles.portraitFrame}>
             <div className={styles.imageContainer}>
-              <Image
-                className={styles.image}
-                src="/version2/me.jpg"
-                alt={t('aboutMePage.portraitAlt')}
-                fill
-                sizes="(min-width: 62em) 28rem, 92vw"
-                priority
-              />
+              <Image className={styles.image} src="/version2/me.jpg" alt={t('aboutMePage.portraitAlt')} fill sizes="(min-width: 62em) 28rem, 92vw" priority />
             </div>
           </div>
           <figcaption className={styles.portraitCaption}>

@@ -158,6 +158,8 @@
 
 .formTitle {
   margin: 0;
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  line-height: 1.18;
   color: var(--mag-ink);
 }
 

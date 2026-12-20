@@ -10,15 +10,16 @@ import {FC, Fragment} from 'react';
 import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
 import {SiteLogo} from '@/components/site-logo/SiteLogo';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
+import {getLocalePrefix, stripLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './Header.module.css';
 
 export const Header: FC = () => {
   const {t, i18n} = useTranslation();
   const pathname = usePathname() || '/';
-  const prefix = i18n.language === 'lt' ? '/lt' : '';
+  const prefix = getLocalePrefix(i18n.language);
 
-  const normalizedPath = pathname.replace(/^\/(en|lt)(?=\/|$)/, '') || '/';
+  const normalizedPath = stripLocalePrefix(pathname);
 
   const navItems = [
     {
@@ -92,11 +93,7 @@ export const Header: FC = () => {
                   /
                 </span>
               )}
-              <Link
-                href={href}
-                className={clsx(styles.navLink, isActive && styles.navLinkActive)}
-                aria-current={isActive ? 'page' : undefined}
-              >
+              <Link href={href} className={clsx(styles.navLink, isActive && styles.navLinkActive)} aria-current={isActive ? 'page' : undefined}>
                 <span className={styles.navIndex}>{index}</span>
                 <span>{label}</span>
               </Link>

@@ -12,6 +12,7 @@ import {SiteLogo} from '@/components/site-logo/SiteLogo';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
 import UpIcon from '@/icons/up.svg';
 import {NavigationSection} from '@/models/site-block';
+import {getLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './Footer.module.css';
 
@@ -21,7 +22,7 @@ type FooterProps = {
 
 const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({sections}, ref) => {
   const {t, i18n} = useTranslation(['common', 'data']);
-  const prefix = i18n.language === 'lt' ? '/lt' : '';
+  const prefix = getLocalePrefix(i18n.language);
 
   const handleBackToTop = () => {
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -72,8 +73,10 @@ const FooterInternal: ForwardRefRenderFunction<HTMLDivElement, FooterProps> = ({
 
       <div className={styles.bottomBar}>
         <div className={styles.bottomInner}>
-          <Text className={styles.copyright}>{t('footer.copyright', {year: new Date().getFullYear()})}</Text>
-          <button type="button" onClick={handleBackToTop} className={styles.backToTop} aria-label={t('footer.backToTop')}>
+          <Text className={styles.copyright} suppressHydrationWarning>
+            {t('footer.copyright', {year: new Date().getFullYear()})}
+          </Text>
+          <button type="button" onClick={handleBackToTop} className={styles.backToTop}>
             <span>{t('footer.backToTop')}</span>
             <span className={styles.backToTopIcon} aria-hidden="true">
               <UpIcon />

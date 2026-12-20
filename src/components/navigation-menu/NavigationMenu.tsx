@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Button, Menu, MenuDropdown, MenuTarget, Stack} from '@mantine/core';
+import {Button, Menu, MenuDropdown, MenuTarget, Stack} from '@mantine/core';
 import {useT as useTranslation} from 'next-i18next/client';
 import Link from 'next/link';
 import {FC} from 'react';
@@ -8,6 +8,9 @@ import {FC} from 'react';
 import {LanguageSwitcher} from '@/components/language-switcher/LanguageSwitcher';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
 import {NavigationSection} from '@/models/site-block';
+import {getLocalePrefix} from '@/utils/locale-utils';
+
+import styles from './NavigationMenu.module.css';
 
 type NavigationMenuProps = {
   className?: string;
@@ -16,7 +19,7 @@ type NavigationMenuProps = {
 
 export const NavigationMenu: FC<NavigationMenuProps> = ({className, sections}) => {
   const {t, i18n} = useTranslation(['data', 'common']);
-  const prefix = i18n.language === 'lt' ? '/lt' : '';
+  const prefix = getLocalePrefix(i18n.language);
 
   const links = sections.map(({nameKey, path}) => (
     <Button key={nameKey} component={Link} href={`${prefix}/#${path}`} variant="main-inversed" fullWidth>
@@ -38,10 +41,13 @@ export const NavigationMenu: FC<NavigationMenuProps> = ({className, sections}) =
           <Button component={Link} href={`${prefix}/about`} variant="main-inversed" fullWidth>
             {t('common:aboutMe')}
           </Button>
+          <Button component={Link} href={`${prefix}/contact`} variant="main" fullWidth>
+            {t('common:contactMe')}
+          </Button>
           <LanguageSwitcher asButton />
-          <Box pt="xs" style={{display: 'flex', justifyContent: 'center', borderTop: '1px solid var(--mag-rule)'}}>
+          <div className={styles.mobileMenuSocials}>
             <SocialLinks color="editorial-ink" variant="masthead" />
-          </Box>
+          </div>
         </Stack>
       </MenuDropdown>
     </Menu>

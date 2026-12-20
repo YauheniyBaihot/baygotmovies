@@ -3,11 +3,7 @@ import {FC} from 'react';
 
 import {SocialNetworkLink} from './social-network-link/SocialNetworkLink';
 
-export const SocialLinks: FC<{className?: string; color?: string; variant?: 'default' | 'masthead' | 'editorial'}> = ({
-  className,
-  color,
-  variant = 'default',
-}) => {
+export const SocialLinks: FC<{className?: string; color?: string; variant?: 'default' | 'masthead' | 'editorial'}> = ({className, color, variant = 'default'}) => {
   const socialMedias = [
     {
       path: 'https://www.instagram.com/baygot_movies/',

@@ -95,34 +95,16 @@ export const ContactMe: FC<{
         <div className={styles.formPanel}>
           <div className={styles.formHeader}>
             <span className={styles.sectionEyebrow}>{t('contactMePage.directInquiry')}</span>
-            <Title order={3} className={styles.formTitle}>
+            <Title order={2} className={styles.formTitle}>
               {t('contactMePage.subTitle')}
             </Title>
           </div>
 
           <form onSubmit={formOnSubmit(handleSubmit)} noValidate>
             <Stack gap="lg">
-              <TextInput
-                {...getInputProps('name')}
-                label={`${t('contactMePage.name')} *`}
-                placeholder={t('contactMePage.name')}
-                autoComplete="name"
-              />
-              <TextInput
-                {...getInputProps('email')}
-                label={`${t('contactMePage.email')} *`}
-                placeholder={t('contactMePage.email')}
-                type="email"
-                autoComplete="email"
-              />
-              <Textarea
-                {...getInputProps('message')}
-                label={t('contactMePage.message')}
-                placeholder={t('contactMePage.message')}
-                autosize
-                minRows={4}
-                maxRows={8}
-              />
+              <TextInput {...getInputProps('name')} label={`${t('contactMePage.name')} *`} placeholder={t('contactMePage.name')} autoComplete="name" aria-required="true" />
+              <TextInput {...getInputProps('email')} label={`${t('contactMePage.email')} *`} placeholder={t('contactMePage.email')} type="email" autoComplete="email" aria-required="true" />
+              <Textarea {...getInputProps('message')} label={t('contactMePage.message')} placeholder={t('contactMePage.message')} autosize minRows={4} maxRows={8} />
 
               <div className={styles.formFooter}>
                 <Text className={styles.requiredNote}>{t('contactMePage.requiredFields')}</Text>

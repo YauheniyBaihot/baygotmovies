@@ -19,8 +19,7 @@ export const VideoTitle: FC<{
   figureNumber?: number;
 }> = ({nameKey, date, dateTitle, className, index, figureNumber}) => {
   const {t} = useTranslation(['data', 'common']);
-  const figLabel =
-    figureNumber !== undefined ? t('common:videoTitle.figure', {number: String(figureNumber).padStart(2, '0')}) : undefined;
+  const figLabel = figureNumber !== undefined ? t('common:videoTitle.figure', {number: String(figureNumber).padStart(2, '0')}) : undefined;
 
   return (
     <div className={clsx(styles.block, className)} data-index={index}>

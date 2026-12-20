@@ -28,6 +28,15 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
     }
   }, [width, height]);
 
+  useEffect(() => {
+    return () => {
+      if (playerRef.current) {
+        playerRef.current.destroy();
+        playerRef.current = null;
+      }
+    };
+  }, []);
+
   useImperativeHandle(
     ref,
     () => ({
@@ -46,6 +55,10 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
   };
 
   const handleClick = () => {
+    if (playerRef.current || typeof YT === 'undefined' || typeof YT.Player !== 'function') {
+      return;
+    }
+
     playerRef.current = new YT.Player(containerId, {
       videoId: id,
       playerVars: {
@@ -65,13 +78,7 @@ const YoutubeVideoInternal: ForwardRefRenderFunction<YoutubeVideoRef, YoutubeVid
     <div className={styles.container} data-vertical={vertical} data-sole={sole}>
       <div ref={contentBoxRef} className={styles.contentBox}>
         <Image src={preview} fill alt={t('videosPlayer.filmPreview')} sizes={imageSizes} className={styles.previewImage} />
-        <ActionIcon
-          className={styles.playButton}
-          onClick={handleClick}
-          variant="transparent"
-          aria-label={t('videosPlayer.play')}
-          color="transparent-white"
-        >
+        <ActionIcon className={styles.playButton} onClick={handleClick} variant="transparent" aria-label={t('videosPlayer.play')} color="transparent-white">
           <PlayIcon />
         </ActionIcon>
         <div id={containerId}></div>

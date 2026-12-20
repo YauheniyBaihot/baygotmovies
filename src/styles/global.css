@@ -61,6 +61,14 @@ main {
     outline: none;
   }
 
+  input[data-variant='unstyled']:focus-visible,
+  textarea[data-variant='unstyled']:focus-visible {
+    border-bottom-color: var(--mag-accent);
+    outline: 2px solid var(--mag-accent);
+    outline-offset: 4px;
+    box-shadow: 0 1px 0 0 var(--mag-accent);
+  }
+
   input[data-variant='unstyled'][data-error='true'],
   textarea[data-variant='unstyled'][data-error='true'] {
     border-bottom-color: var(--mag-error);

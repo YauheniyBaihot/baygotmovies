@@ -6,12 +6,13 @@ import Link from 'next/link';
 
 import {EmailMe} from '@/components/email-me/EmailMe';
 import {SocialLinks} from '@/components/social-links/SocialLinks';
+import {getLocalePrefix} from '@/utils/locale-utils';
 
 import styles from './ThankYou.module.css';
 
 export const ThankYou = () => {
   const {t, i18n} = useTranslation();
-  const prefix = i18n.language === 'lt' ? '/lt' : '';
+  const prefix = getLocalePrefix(i18n.language);
 
   return (
     <section className={styles.page}>
